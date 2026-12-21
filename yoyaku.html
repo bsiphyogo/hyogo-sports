@@ -16,6 +16,13 @@ a{color:var(--blue)}
 .top h1{font-size:24px;margin:6px 0 10px;line-height:1.45}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:#d8e8f5;font-size:14px}
 .meta b{color:#fff}
+.live{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:900;font-size:18px}
+.live.on{background:#e9f7ef;color:#145c3b}
+.live.off{background:rgba(255,255,255,.14);color:#fff;font-size:15px}
+.live .dot{width:11px;height:11px;border-radius:50%;background:#1e8e5a;animation:pulse 1.6s ease-in-out infinite}
+.live.off .dot{background:#9aa9b7;animation:none}
+.live small{font-weight:700;font-size:13px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(30,142,90,.5)}50%{box-shadow:0 0 0 6px rgba(30,142,90,0)}}
 .tabs{display:flex;gap:8px;margin-top:18px}
 .tabs a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
 .tabs a.on{background:#fff;color:var(--navy);border-color:#fff}
@@ -105,6 +112,7 @@ dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
   <a class="org" href="./index.html" style="text-decoration:none">← 兵庫野球・スポーツ障害予防ネットワーク</a>
   <h1 id="title">検診予約</h1>
   <div class="meta" id="meta"></div>
+  <div class="live" id="live" style="display:none"></div>
   <div class="tabs">
     <a href="./yoyaku.html" id="tabNew">新規予約</a>
     <a href="./yoyaku.html?page=manage" id="tabManage">予約の確認・変更・キャンセル</a>
@@ -183,6 +191,7 @@ dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
       <label class="agree" style="margin-top:14px"><input type="checkbox" id="agree"><span><a id="privacyLink" href="#" target="_blank" rel="noopener">個人情報保護方針</a>を確認し、予約に必要な情報の取り扱いに同意します。<span class="req">必須</span></span></label>
     </section>
 
+    <div class="notice warn" id="monshinBox" style="display:none;font-size:14.5px"><b>事前問診のお願い</b><br><span id="monshinText"></span></div>
     <button class="btn main" type="submit" id="submitBtn">入力内容を確認する</button>
     <div class="btns" id="manageBtns" style="display:none;margin-top:12px">
       <button class="btn danger" type="button" id="cancelBtn">この予約をキャンセルする</button>
@@ -240,7 +249,14 @@ function renderHeader(d){
   if(d.place)m+='<span>会場：<b>'+esc(d.place)+'</b></span>';
   if(d.deadline)m+='<span>受付締切：<b>'+esc(d.deadline)+'</b></span>';
   $('meta').innerHTML=m;
+  if(d.status&&MODE!=='manage'){
+    var labels={open:'受付中',full:'受付終了（定員に達しました）',ended:'受付終了',before:'受付開始前',stopped:'受付準備中'};
+    var lv=$('live');lv.className='live '+(d.status==='open'?'on':'off');
+    lv.innerHTML='<span class="dot"></span>'+esc(labels[d.status]||'')+(d.status==='open'?'<small>定員に達し次第終了</small>':'');
+    lv.style.display='';
+  }
   if(d.privacyUrl)$('privacyLink').href=d.privacyUrl;
+  if(d.monshin){$('monshinText').textContent=d.monshin;$('monshinBox').style.display='';}
   if(d.consent){
     $('consentTitle').textContent=d.consent.title;$('consentQ').textContent=d.consent.question;
     $('consentBody').innerHTML=d.consent.items.map(function(it){return '<h3>'+esc(it.heading)+'</h3><p>'+esc(it.body)+'</p>';}).join('')+(d.consent.note?'<p class="cnote">'+esc(d.consent.note)+'</p>':'');
@@ -377,6 +393,7 @@ function finish(r,title){
   if(r.summary)h+='<p>時間枠：'+esc(r.summary)+'</p>';
   h+=r.mailed?'<p>確認メールをお送りしました。届かない場合は迷惑メールフォルダもご確認ください。</p>':'<div class="notice warn">確認メールを送信できませんでした。予約番号を控えてください。</div>';
   h+='<p class="hint">予約番号は変更・キャンセルのときに必要です。</p>';
+  if(info&&info.monshin)h+='<div class="notice warn" style="text-align:left;margin-top:14px"><b>事前問診のお願い</b><br>'+esc(info.monshin)+'</div>';
   h+='<div class="btns" style="margin-top:16px"><a class="btn ghost" href="'+APP+'?page=manage">予約の確認・変更</a></div>';
   $('done').innerHTML=h;show('done',true);window.scrollTo({top:0});
 }
