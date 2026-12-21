@@ -145,6 +145,12 @@ dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
       <input type="text" id="team" maxlength="60" autocomplete="organization">
       <label class="f" for="name">代表者（指導者）氏名<span class="req">必須</span></label>
       <input type="text" id="name" maxlength="40" autocomplete="name">
+      <label class="f" for="role">役割<span class="req">必須</span></label>
+      <select id="role">
+        <option value="">選んでください</option>
+        <option>監督</option><option>コーチ</option><option>部長・代表</option><option>マネージャー</option><option>保護者代表</option><option value="その他">その他（入力してください）</option>
+      </select>
+      <input type="text" id="roleOther" maxlength="30" placeholder="役割を入力（例：トレーナー）" style="display:none;margin-top:8px">
       <div class="row2">
         <div><label class="f" for="email">メールアドレス<span class="req">必須</span></label>
           <input type="email" id="email" maxlength="120" autocomplete="email"></div>
@@ -337,14 +343,23 @@ function autoAssign(){
   if(left>0)msg('選んだ時間以降の枠には、あと'+left+'人分の空きがありません。開始時間を早めるか、人数を調整してください。','warn');
 }
 
+function roleValue(){var r=$('role').value;return r==='その他'?$('roleOther').value.trim():r;}
+function setRole(v){
+  var opts=[].map.call($('role').options,function(o){return o.value;});
+  if(!v){$('role').value='';}
+  else if(opts.indexOf(v)>=0&&v!=='その他'){$('role').value=v;}
+  else{$('role').value='その他';$('roleOther').value=v;}
+  $('roleOther').style.display=$('role').value==='その他'?'':'none';
+}
 function collect(){
-  return {team:$('team').value,name:$('name').value,email:$('email').value,email2:$('email2').value,tel:$('tel').value,
+  return {team:$('team').value,name:$('name').value,role:roleValue(),email:$('email').value,email2:$('email2').value,tel:$('tel').value,
     total:toN($('total').value),pitch:$('pitch').value,note:$('note').value,consent:$('consentYes').checked,agree:$('agree').checked,alloc:alloc};
 }
 
 function check(f){
   if(!f.team.trim())return'チーム名を入力してください。';
   if(!f.name.trim())return'代表者（指導者）の氏名を入力してください。';
+  if(!f.role)return $('role').value==='その他'?'役割を入力してください。':'代表者の役割（監督・コーチなど）を選んでください。';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()))return'メールアドレスを正しく入力してください。';
   if(f.email.trim().toLowerCase()!==f.email2.trim().toLowerCase())return'確認用のメールアドレスが一致しません。';
   if(!/^[0-9０-９\-－ー+()（） ]{9,20}$/.test(f.tel.trim()))return'電話番号を入力してください（例：090-1234-5678）。';
@@ -367,7 +382,7 @@ function openConfirm(){
   if(e){msg(e);return;}
   msg('');
   $('modalBox').innerHTML='<h3>'+(cur?'変更内容の確認':'予約内容の確認')+'</h3><dl class="sum">'+
-    '<dt>チーム名</dt><dd>'+esc(f.team)+'</dd><dt>代表者</dt><dd>'+esc(f.name)+'</dd>'+
+    '<dt>チーム名</dt><dd>'+esc(f.team)+'</dd><dt>代表者</dt><dd>'+esc(f.name)+'（'+esc(f.role)+'）</dd>'+
     '<dt>メール</dt><dd>'+esc(f.email)+'</dd><dt>電話番号</dt><dd>'+esc(f.tel)+'</dd>'+
     '<dt>参加人数</dt><dd>'+f.total+'人</dd><dt>投球計測</dt><dd>'+toN(f.pitch)+'人</dd>'+
     '<dt>時間枠</dt><dd>'+esc(summaryText())+'</dd><dt>同意事項</dt><dd>了承する</dd><dt>備考</dt><dd>'+esc(f.note||'なし')+'</dd></dl>'+
@@ -430,6 +445,7 @@ $('slots').addEventListener('change',function(e){
 });
 $('total').addEventListener('input',function(){fillPitch(info.pitchMax,toN(this.value));updateSum();});
 $('autoBtn').onclick=autoAssign;
+$('role').addEventListener('change',function(){$('roleOther').style.display=this.value==='その他'?'':'none';if(this.value==='その他')$('roleOther').focus();});
 $('clearBtn').onclick=function(){alloc={};renderSlots();};
 $('form').addEventListener('submit',function(e){e.preventDefault();openConfirm();});
 $('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
@@ -459,7 +475,7 @@ $('lk_btn').onclick=function(){
     if(!d.ok){msg(esc(d.message));return;}
     info=d;renderHeader(d);
     var r=d.reservation;cur={id:r.id,email:r.email,team:r.team};
-    $('team').value=r.team;$('name').value=r.name;$('email').value=r.email;$('email2').value=r.email;$('tel').value=r.tel;
+    $('team').value=r.team;$('name').value=r.name;setRole(r.role);$('email').value=r.email;$('email2').value=r.email;$('tel').value=r.tel;
     $('total').value=r.total;$('note').value=r.note||'';$('agree').checked=true;$('consentYes').checked=!!r.consent;
     alloc={};Object.keys(r.alloc||{}).forEach(function(k){if(r.alloc[k]>0)alloc[k]=toN(r.alloc[k]);});
     fillPitch(d.pitchMax,toN(r.total));$('pitch').value=String(r.pitch);
