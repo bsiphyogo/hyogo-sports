@@ -65,6 +65,15 @@ textarea{min-height:80px;resize:vertical}
 .btn.danger{background:#fff;color:var(--red);border:2px solid #e7b3ad}
 .btn.small{padding:10px 16px;font-size:14px}
 .btn:disabled{opacity:.5;cursor:default}
+.consent{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px 18px;max-height:300px;overflow:auto;font-size:14px;line-height:1.85}
+.consent h3{font-size:14.5px;color:var(--navy);margin:14px 0 6px;text-decoration:underline;text-underline-offset:4px}
+.consent h3:first-child{margin-top:0}
+.consent p{margin:0}
+.consent .cnote{margin-top:14px;padding-top:12px;border-top:1px dashed #cfd9e3;color:#7a4300;font-weight:700}
+.q{font-weight:800;color:var(--navy);margin:16px 0 8px}
+.radio{display:flex;align-items:center;gap:10px;border:2px solid #c9d5e0;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:700;background:#fff}
+.radio input{width:20px;height:20px;margin:0}
+.radio:has(input:checked){border-color:var(--orange);background:#fff8ee}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .agree input{width:20px;height:20px;margin-top:4px;flex-shrink:0}
 .loading{text-align:center;color:var(--muted);padding:40px 0}
@@ -160,7 +169,14 @@ dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
     </section>
 
     <section class="card">
-      <h2><span class="num">4</span>備考・同意</h2>
+      <h2><span class="num">4</span><span id="consentTitle">野球肘検診に関する同意事項</span></h2>
+      <div class="consent" id="consentBody"></div>
+      <div class="q"><span id="consentQ">野球肘検診に関する同意事項をご了承頂けますか？</span><span class="req">必須</span></div>
+      <label class="radio"><input type="radio" name="consent" id="consentYes" value="yes">はい（了承します）</label>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span>備考・個人情報の取り扱い</h2>
       <label class="f" for="note">備考（任意）</label>
       <textarea id="note" maxlength="500" placeholder="到着予定時刻、学年構成、ご質問など"></textarea>
       <p class="hint">病歴・診断名・検査結果などの健康情報は記入しないでください。</p>
@@ -219,11 +235,16 @@ function enableBtns(on){['submitBtn','cancelBtn','lk_btn'].forEach(function(i){i
 function renderHeader(d){
   $('title').textContent=d.title||'検診予約';
   var m='';
+  if(d.target)m+='<span>対象：<b>'+esc(d.target)+'</b></span>';
   if(d.date)m+='<span>日時：<b>'+esc(d.date)+'</b></span>';
   if(d.place)m+='<span>会場：<b>'+esc(d.place)+'</b></span>';
   if(d.deadline)m+='<span>受付締切：<b>'+esc(d.deadline)+'</b></span>';
   $('meta').innerHTML=m;
   if(d.privacyUrl)$('privacyLink').href=d.privacyUrl;
+  if(d.consent){
+    $('consentTitle').textContent=d.consent.title;$('consentQ').textContent=d.consent.question;
+    $('consentBody').innerHTML=d.consent.items.map(function(it){return '<h3>'+esc(it.heading)+'</h3><p>'+esc(it.body)+'</p>';}).join('')+(d.consent.note?'<p class="cnote">'+esc(d.consent.note)+'</p>':'');
+  }
   if(d.homeUrl)$('homeLink').href=d.homeUrl;else $('homeLink').style.display='none';
 }
 
@@ -299,7 +320,7 @@ function autoAssign(){
 
 function collect(){
   return {team:$('team').value,name:$('name').value,email:$('email').value,email2:$('email2').value,tel:$('tel').value,
-    total:toN($('total').value),pitch:$('pitch').value,note:$('note').value,agree:$('agree').checked,alloc:alloc};
+    total:toN($('total').value),pitch:$('pitch').value,note:$('note').value,consent:$('consentYes').checked,agree:$('agree').checked,alloc:alloc};
 }
 
 function check(f){
@@ -313,6 +334,7 @@ function check(f){
   if(f.pitch==='')return'投球計測の参加人数を選んでください（0人も可）。';
   var t=sumAlloc();
   if(t!==f.total)return'時間枠に割り当てた人数（'+t+'人）を参加人数（'+f.total+'人）と同じにしてください。';
+  if(!f.consent)return'野球肘検診に関する同意事項をご確認のうえ、「はい」を選んでください。';
   if(!f.agree)return'個人情報の取り扱いへの同意にチェックしてください。';
   return'';
 }
@@ -329,7 +351,7 @@ function openConfirm(){
     '<dt>チーム名</dt><dd>'+esc(f.team)+'</dd><dt>代表者</dt><dd>'+esc(f.name)+'</dd>'+
     '<dt>メール</dt><dd>'+esc(f.email)+'</dd><dt>電話番号</dt><dd>'+esc(f.tel)+'</dd>'+
     '<dt>参加人数</dt><dd>'+f.total+'人</dd><dt>投球計測</dt><dd>'+toN(f.pitch)+'人</dd>'+
-    '<dt>時間枠</dt><dd>'+esc(summaryText())+'</dd><dt>備考</dt><dd>'+esc(f.note||'なし')+'</dd></dl>'+
+    '<dt>時間枠</dt><dd>'+esc(summaryText())+'</dd><dt>同意事項</dt><dd>了承する</dd><dt>備考</dt><dd>'+esc(f.note||'なし')+'</dd></dl>'+
     '<div class="btns"><button class="btn ghost" type="button" id="mBack">修正する</button><button class="btn main" type="button" id="mGo">'+(cur?'この内容で変更する':'この内容で予約する')+'</button></div>';
   $('modal').classList.add('on');
   $('mBack').onclick=closeModal;
@@ -418,7 +440,7 @@ $('lk_btn').onclick=function(){
     info=d;renderHeader(d);
     var r=d.reservation;cur={id:r.id,email:r.email,team:r.team};
     $('team').value=r.team;$('name').value=r.name;$('email').value=r.email;$('email2').value=r.email;$('tel').value=r.tel;
-    $('total').value=r.total;$('note').value=r.note||'';$('agree').checked=true;
+    $('total').value=r.total;$('note').value=r.note||'';$('agree').checked=true;$('consentYes').checked=!!r.consent;
     alloc={};Object.keys(r.alloc||{}).forEach(function(k){if(r.alloc[k]>0)alloc[k]=toN(r.alloc[k]);});
     fillPitch(d.pitchMax,toN(r.total));$('pitch').value=String(r.pitch);
     show('lookup',false);setupForm();
