@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>検診予約 | 兵庫野球・スポーツ障害予防ネットワーク</title>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<style>
+:root{--navy:#0d2a4a;--navy2:#1c4470;--blue:#1f6fa8;--sky:#e8f2fa;--orange:#f39a2b;--orange2:#d97c0e;--ink:#1d3247;--muted:#5d7084;--line:#e1e8ef;--bg:#f5f8fb;--red:#c0392b;--green:#1e8e5a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:15px}
+a{color:var(--blue)}
+.top{background:var(--navy);color:#fff;padding:26px 0 30px}
+.wrap{width:min(100% - 32px,760px);margin:auto}
+.org{font-size:12px;color:#a9c4dc;letter-spacing:.04em}
+.top h1{font-size:24px;margin:6px 0 10px;line-height:1.45}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:#d8e8f5;font-size:14px}
+.meta b{color:#fff}
+.tabs{display:flex;gap:8px;margin-top:18px}
+.tabs a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35)}
+.tabs a.on{background:#fff;color:var(--navy);border-color:#fff}
+main{padding:22px 0 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px}
+.card h2{font-size:18px;color:var(--navy);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.num{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--navy)}
+label.f:first-of-type{margin-top:0}
+.req{font-size:11px;background:#fdecea;color:var(--red);border-radius:4px;padding:1px 6px;margin-left:6px;font-weight:700}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #c9d5e0;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd8a6;border-color:var(--orange)}
+textarea{min-height:80px;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.notice{border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+.notice.warn{background:#fff8ee;border:1px solid #f6d9b0;color:#7a4300}
+.notice.err{background:#fdecea;border:1px solid #f5c2bc;color:#8b1e12}
+.notice.ok{background:#e9f7ef;border:1px solid #bfe5cf;color:#145c3b}
+/* slots */
+.auto{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--sky);border-radius:12px;padding:14px;margin-bottom:14px}
+.auto .grow{flex:1;min-width:180px}
+.auto label{font-size:13px;font-weight:700;color:var(--navy);display:block;margin-bottom:4px}
+.slot{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.slot:last-child{border-bottom:0}
+.slot .t{font-weight:800;color:var(--navy);font-size:16px}
+.slot .bar{height:7px;background:#e6edf3;border-radius:9px;overflow:hidden;margin:6px 0 3px}
+.slot .bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.slot .bar i.mine{background:var(--orange)}
+.slot .rest{font-size:12.5px;color:var(--muted)}
+.slot .rest b{color:var(--green)}
+.slot.full .rest b,.slot.closed .rest b{color:var(--red)}
+.slot.full .t,.slot.closed .t{color:#9aa9b7}
+.stepper{display:flex;align-items:center;border:1px solid #c9d5e0;border-radius:10px;overflow:hidden;background:#fff}
+.stepper button{width:40px;height:44px;border:0;background:var(--bg);font-size:20px;color:var(--navy);cursor:pointer}
+.stepper button:disabled{color:#c3ccd5;cursor:default}
+.stepper input{border:0;border-radius:0;text-align:center;padding:0;height:44px;width:100%;font-weight:800}
+.stepper input:focus{outline:0}
+.total{position:sticky;bottom:0;margin:0 -24px -24px;padding:14px 24px;border-top:1px solid var(--line);background:#fff;border-radius:0 0 16px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.total .st{font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.st.good{background:#e9f7ef;color:var(--green)}.st.bad{background:#fdecea;color:var(--red)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 26px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--orange);color:#1b1b1b;width:100%}
+.btn.main:hover{background:var(--orange2);color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.danger{background:#fff;color:var(--red);border:2px solid #e7b3ad}
+.btn.small{padding:10px 16px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.agree input{width:20px;height:20px;margin-top:4px;flex-shrink:0}
+.loading{text-align:center;color:var(--muted);padding:40px 0}
+.spin{width:30px;height:30px;border:3px solid #d6e2ec;border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.modal{position:fixed;inset:0;background:rgba(7,26,48,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:90vh;overflow:auto;padding:24px}
+.modal h3{margin:0 0 12px;color:var(--navy)}
+dl.sum{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0 0 18px;font-size:14px}
+dl.sum dt{color:var(--muted)}
+dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.done{text-align:center}
+.done .big{font-size:30px;font-weight:900;color:var(--navy);letter-spacing:.06em;background:var(--sky);border-radius:12px;padding:10px;margin:8px 0 16px}
+.foot{text-align:center;font-size:12.5px;color:var(--muted);margin-top:24px}
+@media(max-width:560px){
+  .top h1{font-size:20px}
+  .row2{grid-template-columns:1fr}
+  .slot{grid-template-columns:1fr 132px}
+  .card{padding:20px 16px}
+  .total{margin:0 -16px -20px;padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="org" href="./index.html" style="text-decoration:none">← 兵庫野球・スポーツ障害予防ネットワーク</a>
+  <h1 id="title">検診予約</h1>
+  <div class="meta" id="meta"></div>
+  <div class="tabs">
+    <a href="./yoyaku.html" id="tabNew">新規予約</a>
+    <a href="./yoyaku.html?page=manage" id="tabManage">予約の確認・変更・キャンセル</a>
+  </div>
+</div></div>
+
+<main><div class="wrap">
+  <div id="msg"></div>
+
+  <!-- 予約の呼び出し（変更モード） -->
+  <section class="card" id="lookup" style="display:none">
+    <h2>予約の呼び出し</h2>
+    <label class="f" for="lk_id">予約番号</label>
+    <input type="text" id="lk_id" placeholder="例：R001-ABC" autocomplete="off">
+    <label class="f" for="lk_mail">予約時のメールアドレス</label>
+    <input type="email" id="lk_mail" autocomplete="email">
+    <p class="hint">予約番号は、予約完了時の画面と確認メールに記載しています。</p>
+    <button class="btn navy" id="lk_btn" type="button" style="width:100%;margin-top:8px">予約を呼び出す</button>
+  </section>
+
+  <div class="loading" id="loading"><div class="spin"></div>読み込み中…</div>
+
+  <form id="form" style="display:none" novalidate>
+    <section class="card">
+      <h2><span class="num">1</span>チーム情報</h2>
+      <label class="f" for="team">チーム名<span class="req">必須</span></label>
+      <input type="text" id="team" maxlength="60" autocomplete="organization">
+      <label class="f" for="name">代表者（指導者）氏名<span class="req">必須</span></label>
+      <input type="text" id="name" maxlength="40" autocomplete="name">
+      <div class="row2">
+        <div><label class="f" for="email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="email" maxlength="120" autocomplete="email"></div>
+        <div><label class="f" for="email2">メールアドレス（確認）<span class="req">必須</span></label>
+          <input type="email" id="email2" maxlength="120" autocomplete="off"></div>
+      </div>
+      <p class="hint">予約番号と確認メールをお送りします。</p>
+      <label class="f" for="tel">電話番号（当日連絡がとれる番号）<span class="req">必須</span></label>
+      <input type="tel" id="tel" maxlength="20" autocomplete="tel" placeholder="090-1234-5678">
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span>参加人数</h2>
+      <div class="row2">
+        <div><label class="f" for="total">参加する選手の人数<span class="req">必須</span></label>
+          <input type="number" id="total" min="1" inputmode="numeric" placeholder="例：40"></div>
+        <div><label class="f" for="pitch">うち投球計測に参加する人数<span class="req">必須</span></label>
+          <select id="pitch"></select></div>
+      </div>
+      <p class="hint" id="pitchHint"></p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span>時間枠の選択</h2>
+      <p class="hint" style="margin-top:-6px;margin-bottom:12px">1つの枠に入りきらない場合は、複数の枠に分けて予約できます。開始したい時間を選ぶと、空いている人数に合わせて自動で振り分けます（振り分け後に手で直すこともできます）。</p>
+      <div class="auto">
+        <div class="grow"><label for="startSlot">開始したい時間</label><select id="startSlot"></select></div>
+        <button type="button" class="btn navy small" id="autoBtn">自動で振り分ける</button>
+        <button type="button" class="btn ghost small" id="clearBtn">クリア</button>
+      </div>
+      <div id="slots"></div>
+      <div class="total"><span>割り当て <span id="sumN">0</span> / <span id="totN">0</span>人</span><span class="st bad" id="sumSt">人数を入力</span></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span>備考・同意</h2>
+      <label class="f" for="note">備考（任意）</label>
+      <textarea id="note" maxlength="500" placeholder="到着予定時刻、学年構成、ご質問など"></textarea>
+      <p class="hint">病歴・診断名・検査結果などの健康情報は記入しないでください。</p>
+      <label class="agree" style="margin-top:14px"><input type="checkbox" id="agree"><span><a id="privacyLink" href="#" target="_blank" rel="noopener">個人情報保護方針</a>を確認し、予約に必要な情報の取り扱いに同意します。<span class="req">必須</span></span></label>
+    </section>
+
+    <button class="btn main" type="submit" id="submitBtn">入力内容を確認する</button>
+    <div class="btns" id="manageBtns" style="display:none;margin-top:12px">
+      <button class="btn danger" type="button" id="cancelBtn">この予約をキャンセルする</button>
+    </div>
+  </form>
+
+  <section class="card done" id="done" style="display:none"></section>
+  <p class="foot"><a id="homeLink" href="#">ホームページへ戻る</a></p>
+</div></main>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* ▼予約システム（Apps Script）の公開URL。デプロイし直してURLが変わったときはここを書き換えます */
+var API_URL = 'https://script.google.com/macros/s/AKfycbwdE0uSTQRQcLgPBNraH-ol_duameRipegYvxBc3eF5ejymhe55zfR9KQbCg7A7VopC7A/exec';
+/* google.script.run と同じ使い方で、Apps Script の doPost を呼ぶ（Googleアカウントのログイン状態を使わない） */
+function apiRunner(ok, ng) {
+  return new Proxy({}, { get: function (_, fn) {
+    if (fn === 'withSuccessHandler') return function (h) { return apiRunner(h, ng); };
+    if (fn === 'withFailureHandler') return function (h) { return apiRunner(ok, h); };
+    return function () {
+      var args = [].slice.call(arguments);
+      fetch(API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ fn: fn, args: args }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.ok) throw new Error(j.error); ok && ok(j.result); })
+        .catch(function (e) { ng && ng(e); });
+    };
+  } });
+}
+var google = { script: {} };
+Object.defineProperty(google.script, 'run', { get: function () { return apiRunner(null, null); } });
+</script>
+<script>
+var MODE = new URLSearchParams(location.search).get('page') === 'manage' ? 'manage' : 'new';
+var APP = './yoyaku.html';
+document.getElementById(MODE === 'manage' ? 'tabManage' : 'tabNew').className = 'on';
+var info = null, cur = null; // cur = 呼び出した予約
+var alloc = {};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function toN(v){v=String(v||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});var n=parseInt(v,10);return isNaN(n)?0:n;}
+function show(id,on){$(id).style.display=on?'':'none';}
+function msg(text,kind){$('msg').innerHTML=text?'<div class="notice '+(kind||'err')+'">'+text+'</div>':'';if(text)window.scrollTo({top:0,behavior:'smooth'});}
+function fail(e){show('loading',false);msg('通信エラーが発生しました。時間をおいてもう一度お試しください。（'+esc(e&&e.message||e)+'）');enableBtns(true);}
+function enableBtns(on){['submitBtn','cancelBtn','lk_btn'].forEach(function(i){if($(i))$(i).disabled=!on;});}
+
+function renderHeader(d){
+  $('title').textContent=d.title||'検診予約';
+  var m='';
+  if(d.date)m+='<span>日時：<b>'+esc(d.date)+'</b></span>';
+  if(d.place)m+='<span>会場：<b>'+esc(d.place)+'</b></span>';
+  if(d.deadline)m+='<span>受付締切：<b>'+esc(d.deadline)+'</b></span>';
+  $('meta').innerHTML=m;
+  if(d.privacyUrl)$('privacyLink').href=d.privacyUrl;
+  if(d.homeUrl)$('homeLink').href=d.homeUrl;else $('homeLink').style.display='none';
+}
+
+function fillPitch(max,total){
+  var sel=$('pitch'),v=sel.value;
+  var lim=Math.min(max,total>0?total:max);
+  sel.innerHTML='<option value="">選んでください</option>';
+  for(var i=0;i<=lim;i++)sel.innerHTML+='<option value="'+i+'">'+i+'人</option>';
+  if(v!==''&&toN(v)<=lim)sel.value=v;
+  $('pitchHint').textContent='投球計測は1チーム'+max+'名までです（0名でも構いません）。';
+}
+
+function slotMax(s){return s.remaining;} // 呼び出し時は自分の分を除いた残りがサーバーから来る
+
+function renderSlots(){
+  var h='',opt='<option value="">選んでください</option>';
+  info.slots.forEach(function(s){
+    var mine=alloc[s.id]||0;
+    var avail=s.open?slotMax(s):Math.min(slotMax(s),mine);
+    var full=avail<=0&&mine===0;
+    var cls=!s.open?'closed':(full?'full':'');
+    var restTxt=!s.open?'<b>受付停止</b>':(s.remaining<=0?'<b>満員</b>':'残り <b>'+(s.remaining-mine)+'</b> / '+s.capacity+'人');
+    var bp=s.capacity?Math.min(100,s.booked/s.capacity*100):100;
+    var mp=s.capacity?Math.min(100-bp,mine/s.capacity*100):0;
+    h+='<div class="slot '+cls+'"><div><div class="t">'+esc(s.label)+'</div>'+
+      '<div class="bar" style="display:flex"><i style="width:'+bp+'%"></i><i class="mine" style="width:'+mp+'%"></i></div>'+
+      '<div class="rest">'+restTxt+'</div></div>'+
+      '<div class="stepper"><button type="button" data-id="'+s.id+'" data-d="-1" aria-label="減らす"'+(mine<=0?' disabled':'')+'>−</button>'+
+      '<input type="number" inputmode="numeric" min="0" max="'+avail+'" value="'+(mine||'')+'" placeholder="0" data-id="'+s.id+'" aria-label="'+esc(s.label)+'の人数"'+(full?' disabled':'')+'>'+
+      '<button type="button" data-id="'+s.id+'" data-d="1" aria-label="増やす"'+(mine>=avail?' disabled':'')+'>＋</button></div></div>';
+    if(s.open&&s.remaining>0)opt+='<option value="'+s.id+'">'+esc(s.label)+'（残り'+s.remaining+'人）</option>';
+  });
+  $('slots').innerHTML=h;
+  var keep=$('startSlot').value;$('startSlot').innerHTML=opt;if(keep)$('startSlot').value=keep;
+  updateSum();
+}
+
+function setAlloc(id,n){
+  var s=info.slots.filter(function(x){return x.id===id;})[0];if(!s)return;
+  var mine=alloc[id]||0;
+  var avail=s.open?slotMax(s):Math.min(slotMax(s),mine);
+  n=Math.max(0,Math.min(avail,n));
+  if(n)alloc[id]=n;else delete alloc[id];
+}
+
+function sumAlloc(){var t=0;for(var k in alloc)t+=alloc[k];return t;}
+function updateSum(){
+  var t=sumAlloc(),tot=toN($('total').value);
+  $('sumN').textContent=t;$('totN').textContent=tot;
+  var st=$('sumSt');
+  if(!tot){st.textContent='人数を入力';st.className='st bad';}
+  else if(t===tot){st.textContent='OK';st.className='st good';}
+  else if(t<tot){st.textContent='あと'+(tot-t)+'人';st.className='st bad';}
+  else{st.textContent=(t-tot)+'人多い';st.className='st bad';}
+}
+
+function autoAssign(){
+  var tot=toN($('total').value);
+  if(!tot){msg('先に参加人数を入力してください。','warn');$('total').focus();return;}
+  var start=$('startSlot').value;
+  if(!start){msg('開始したい時間を選んでください。','warn');return;}
+  msg('');
+  alloc={};var left=tot,go=false;
+  info.slots.forEach(function(s){
+    if(s.id===start)go=true;
+    if(!go||left<=0||!s.open)return;
+    var n=Math.min(left,slotMax(s));
+    if(n>0){alloc[s.id]=n;left-=n;}
+  });
+  renderSlots();
+  if(left>0)msg('選んだ時間以降の枠には、あと'+left+'人分の空きがありません。開始時間を早めるか、人数を調整してください。','warn');
+}
+
+function collect(){
+  return {team:$('team').value,name:$('name').value,email:$('email').value,email2:$('email2').value,tel:$('tel').value,
+    total:toN($('total').value),pitch:$('pitch').value,note:$('note').value,agree:$('agree').checked,alloc:alloc};
+}
+
+function check(f){
+  if(!f.team.trim())return'チーム名を入力してください。';
+  if(!f.name.trim())return'代表者（指導者）の氏名を入力してください。';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim()))return'メールアドレスを正しく入力してください。';
+  if(f.email.trim().toLowerCase()!==f.email2.trim().toLowerCase())return'確認用のメールアドレスが一致しません。';
+  if(!/^[0-9０-９\-－ー+()（） ]{9,20}$/.test(f.tel.trim()))return'電話番号を入力してください（例：090-1234-5678）。';
+  if(f.total<1)return'参加人数を入力してください。';
+  if(info.teamMax>0&&f.total>info.teamMax)return'1チームの参加人数は'+info.teamMax+'人までです。';
+  if(f.pitch==='')return'投球計測の参加人数を選んでください（0人も可）。';
+  var t=sumAlloc();
+  if(t!==f.total)return'時間枠に割り当てた人数（'+t+'人）を参加人数（'+f.total+'人）と同じにしてください。';
+  if(!f.agree)return'個人情報の取り扱いへの同意にチェックしてください。';
+  return'';
+}
+
+function summaryText(){
+  return info.slots.filter(function(s){return alloc[s.id]>0;}).map(function(s){return s.label+'：'+alloc[s.id]+'人';}).join('\n');
+}
+
+function openConfirm(){
+  var f=collect(),e=check(f);
+  if(e){msg(e);return;}
+  msg('');
+  $('modalBox').innerHTML='<h3>'+(cur?'変更内容の確認':'予約内容の確認')+'</h3><dl class="sum">'+
+    '<dt>チーム名</dt><dd>'+esc(f.team)+'</dd><dt>代表者</dt><dd>'+esc(f.name)+'</dd>'+
+    '<dt>メール</dt><dd>'+esc(f.email)+'</dd><dt>電話番号</dt><dd>'+esc(f.tel)+'</dd>'+
+    '<dt>参加人数</dt><dd>'+f.total+'人</dd><dt>投球計測</dt><dd>'+toN(f.pitch)+'人</dd>'+
+    '<dt>時間枠</dt><dd>'+esc(summaryText())+'</dd><dt>備考</dt><dd>'+esc(f.note||'なし')+'</dd></dl>'+
+    '<div class="btns"><button class="btn ghost" type="button" id="mBack">修正する</button><button class="btn main" type="button" id="mGo">'+(cur?'この内容で変更する':'この内容で予約する')+'</button></div>';
+  $('modal').classList.add('on');
+  $('mBack').onclick=closeModal;
+  $('mGo').onclick=function(){this.disabled=true;this.textContent='送信中…';send(f);};
+}
+function closeModal(){$('modal').classList.remove('on');}
+
+function send(f){
+  enableBtns(false);
+  var ok=function(r){
+    closeModal();enableBtns(true);
+    if(!r.ok){msg(esc(r.message));if(r.reload)reload();return;}
+    finish(r,cur?'予約内容を変更しました':'予約を受け付けました');
+  };
+  var run=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){closeModal();fail(e);});
+  if(cur)run.updateReservation(cur.id,cur.email,f);else run.submitReservation(f);
+}
+
+function finish(r,title){
+  show('form',false);show('lookup',false);msg('');
+  var h='<h2 style="justify-content:center">'+esc(title)+'</h2>';
+  if(r.id)h+='<div>予約番号</div><div class="big">'+esc(r.id)+'</div>';
+  if(r.summary)h+='<p>時間枠：'+esc(r.summary)+'</p>';
+  h+=r.mailed?'<p>確認メールをお送りしました。届かない場合は迷惑メールフォルダもご確認ください。</p>':'<div class="notice warn">確認メールを送信できませんでした。予約番号を控えてください。</div>';
+  h+='<p class="hint">予約番号は変更・キャンセルのときに必要です。</p>';
+  h+='<div class="btns" style="margin-top:16px"><a class="btn ghost" href="'+APP+'?page=manage">予約の確認・変更</a></div>';
+  $('done').innerHTML=h;show('done',true);window.scrollTo({top:0});
+}
+
+function reload(){
+  var go=function(d){
+    if(cur){info.slots=d.slots;}else{info=d;}
+    Object.keys(alloc).forEach(function(k){setAlloc(k,alloc[k]);});
+    renderSlots();
+  };
+  if(cur)google.script.run.withSuccessHandler(function(d){if(d.ok)go(d);}).lookupReservation(cur.id,cur.email);
+  else google.script.run.withSuccessHandler(go).getPublicInfo();
+}
+
+function setupForm(){
+  fillPitch(info.pitchMax,toN($('total').value));
+  renderSlots();
+  show('form',true);
+}
+
+/* イベント */
+$('slots').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-id]');if(!b)return;
+  var delta=b.dataset.d==='-1'?-1:1;
+  setAlloc(b.dataset.id,(alloc[b.dataset.id]||0)+delta);
+  renderSlots();
+});
+$('slots').addEventListener('change',function(e){
+  var i=e.target.closest('input[data-id]');if(!i)return;
+  setAlloc(i.dataset.id,toN(i.value));renderSlots();
+});
+$('total').addEventListener('input',function(){fillPitch(info.pitchMax,toN(this.value));updateSum();});
+$('autoBtn').onclick=autoAssign;
+$('clearBtn').onclick=function(){alloc={};renderSlots();};
+$('form').addEventListener('submit',function(e){e.preventDefault();openConfirm();});
+$('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+$('cancelBtn').onclick=function(){
+  $('modalBox').innerHTML='<h3>予約をキャンセルしますか？</h3><p>チーム「'+esc(cur.team)+'」の予約（'+esc(cur.id)+'）をキャンセルします。キャンセル後は元に戻せません。もう一度参加する場合は、新規予約からお申し込みください。</p>'+
+    '<div class="btns"><button class="btn ghost" type="button" id="mBack">戻る</button><button class="btn danger" type="button" id="mGo">キャンセルする</button></div>';
+  $('modal').classList.add('on');$('mBack').onclick=closeModal;
+  $('mGo').onclick=function(){
+    this.disabled=true;this.textContent='処理中…';enableBtns(false);
+    google.script.run.withSuccessHandler(function(r){
+      closeModal();enableBtns(true);
+      if(!r.ok){msg(esc(r.message));return;}
+      show('form',false);msg('');
+      $('done').innerHTML='<h2 style="justify-content:center">予約をキャンセルしました</h2><p>予約番号 '+esc(r.id)+' をキャンセルしました。'+(r.mailed?'確認メールをお送りしました。':'')+'</p><div class="btns"><a class="btn ghost" href="'+APP+'">新規予約へ</a></div>';
+      show('done',true);
+    }).withFailureHandler(function(e){closeModal();fail(e);}).cancelReservation(cur.id,cur.email);
+  };
+};
+
+$('lk_btn').onclick=function(){
+  var id=$('lk_id').value.trim(),em=$('lk_mail').value.trim();
+  if(!id||!em){msg('予約番号とメールアドレスを入力してください。');return;}
+  enableBtns(false);show('loading',true);msg('');
+  google.script.run.withSuccessHandler(function(d){
+    show('loading',false);enableBtns(true);
+    if(!d.ok){msg(esc(d.message));return;}
+    info=d;renderHeader(d);
+    var r=d.reservation;cur={id:r.id,email:r.email,team:r.team};
+    $('team').value=r.team;$('name').value=r.name;$('email').value=r.email;$('email2').value=r.email;$('tel').value=r.tel;
+    $('total').value=r.total;$('note').value=r.note||'';$('agree').checked=true;
+    alloc={};Object.keys(r.alloc||{}).forEach(function(k){if(r.alloc[k]>0)alloc[k]=toN(r.alloc[k]);});
+    fillPitch(d.pitchMax,toN(r.total));$('pitch').value=String(r.pitch);
+    show('lookup',false);setupForm();
+    $('submitBtn').textContent='変更内容を確認する';
+    show('manageBtns',true);
+    msg('予約 '+esc(r.id)+'（'+esc(r.team)+'）を呼び出しました。内容を変更する場合は修正して「変更内容を確認する」を、取り消す場合は一番下の「キャンセル」を押してください。','ok');
+    if(!d.canChange){msg(esc(d.message),'warn');$('submitBtn').disabled=true;$('cancelBtn').disabled=true;}
+  }).withFailureHandler(fail).lookupReservation(id,em);
+};
+
+/* 起動 */
+if(MODE==='manage'){
+  show('loading',false);show('lookup',true);
+  google.script.run.withSuccessHandler(function(d){renderHeader(d);}).getPublicInfo();
+}else{
+  google.script.run.withSuccessHandler(function(d){
+    info=d;renderHeader(d);show('loading',false);
+    if(!d.open){msg(esc(d.message),'warn');}
+    else setupForm();
+    if(!d.open){ // 受付前・終了後も空き状況は見せる
+      var h='<section class="card"><h2>時間枠</h2>';
+      d.slots.forEach(function(s){h+='<div class="slot" style="grid-template-columns:1fr"><div class="t">'+esc(s.label)+'</div></div>';});
+      $('done').innerHTML=h+'</section>';show('done',true);$('done').classList.remove('done');
+    }
+  }).withFailureHandler(fail).getPublicInfo();
+}
+</script>
+</body>
+</html>
