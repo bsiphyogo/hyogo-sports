@@ -81,6 +81,9 @@ textarea{min-height:80px;resize:vertical}
 .radio{display:flex;align-items:center;gap:10px;border:2px solid #c9d5e0;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:700;background:#fff}
 .radio input{width:20px;height:20px;margin:0}
 .radio:has(input:checked){border-color:var(--orange);background:#fff8ee}
+.pitchnote{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:12px;border:2px solid var(--blue);background:var(--sky);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--navy)}
+.pitchnote .tag{background:var(--blue);color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 11px}
+.pitchnote b{color:var(--blue);font-size:15px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .agree input{width:20px;height:20px;margin-top:4px;flex-shrink:0}
 .loading{text-align:center;color:var(--muted);padding:40px 0}
@@ -161,7 +164,7 @@ dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
         <div><label class="f" for="pitch">うち投球計測に参加する人数<span class="req">必須</span></label>
           <select id="pitch"></select></div>
       </div>
-      <p class="hint" id="pitchHint"></p>
+      <div class="pitchnote" id="pitchHint"></div>
     </section>
 
     <section class="card">
@@ -270,7 +273,7 @@ function fillPitch(max,total){
   sel.innerHTML='<option value="">選んでください</option>';
   for(var i=0;i<=lim;i++)sel.innerHTML+='<option value="'+i+'">'+i+'人</option>';
   if(v!==''&&toN(v)<=lim)sel.value=v;
-  $('pitchHint').textContent='投球計測は1チーム'+max+'名までです（0名でも構いません）。';
+  $('pitchHint').innerHTML='<span class="tag">軟式限定</span><span>投球計測は<b>軟式野球のチームのみ</b>が対象です。1チーム'+max+'名まで（0名でも可）。</span>';
 }
 
 function slotMax(s){return s.remaining;} // 呼び出し時は自分の分を除いた残りがサーバーから来る
