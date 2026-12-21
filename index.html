@@ -1,530 +1,173 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a46">
+<meta name="theme-color" content="#0d2a4a">
 <title>兵庫野球・スポーツ障害予防ネットワーク</title>
 <meta name="description" content="兵庫野球・スポーツ障害予防ネットワーク。年数回のメディカルチェックを通じ、アマチュアアスリートのスポーツ障害予防と早期発見に取り組みます。">
-<style>
-:root{
---navy:#102a46;
---deep:#091c31;
---blue:#2171a7;
---sky:#b1ddf4;
---orange:#f2a750;
---ink:#213448;
---muted:#617386;
---line:#dce5ee;
---bg:#f3f7fb;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);line-height:1.85;background:white}
-a{text-decoration:none;color:inherit}
-.wrap{max-width:1100px;margin:auto;padding:0 22px}
-header{background:#fff;border-bottom:1px solid var(--line)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:19px;padding-bottom:19px}
-.brand{font-weight:800;font-size:17px;line-height:1.45;color:var(--navy)}
-.brand small{display:block;font-size:10px;letter-spacing:.04em;font-weight:400;color:var(--muted)}
-nav{display:flex;flex-wrap:wrap;gap:17px;font-size:12px;font-weight:700}
-nav a:hover{color:var(--blue)}
-.hero{background:linear-gradient(rgba(255,255,255,0.40),rgba(255,255,255,0.40)),url("./stadium.jpg") center center/cover no-repeat;color:#102a46;padding:90px 0 95px}
-.eyebrow{letter-spacing:.12em;color:#245a80;font-size:12px;font-weight:700}
-.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.45;letter-spacing:.025em;margin:22px 0}
-.hero h1 span{color:#102a46}
-.hero p{max-width:780px;color:#243b53;font-size:16px}
-.buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
-.btn{display:inline-block;padding:15px 27px;border-radius:7px;font-weight:800;font-size:15px;background:var(--orange);color:var(--deep);text-align:center}
-.btn.secondary{background:rgba(255,255,255,0.75);color:#102a46;border:1px solid #102a46}
-.btn.blue{background:var(--navy);color:white}
-.btn:hover{filter:brightness(1.07)}
-section{padding:74px 0;scroll-margin-top:20px}
-section.alt{background:var(--bg)}
-.section-title{display:flex;align-items:center;gap:15px;margin-bottom:26px}
-.section-title .symbol{display:grid;place-items:center;width:49px;height:49px;border-radius:11px;background:var(--navy);color:white;font-size:24px;flex-shrink:0}
-h2{font-size:clamp(23px,3vw,30px);line-height:1.5;margin:0;color:var(--navy)}
-h3{font-size:18px;margin:0 0 12px;color:var(--navy)}
-p{margin:0 0 17px}
-.lead{max-width:850px;color:#4b6073}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:29px}
-.card{background:white;border:1px solid var(--line);border-radius:12px;padding:27px;box-shadow:0 4px 16px #102a4609}
-.card .number{color:var(--blue);font-size:14px;font-weight:800;letter-spacing:.12em}
-.card p{font-size:14px;color:var(--muted);margin:0}
-.event{background:var(--navy);color:white;border-radius:16px;padding:32px;margin-top:25px}
-.event h3{color:white;font-size:24px}
-.event-intro{color:#c5dbee;font-size:13px;font-weight:700}
-.event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
-.event-card{background:white;color:var(--ink);border-radius:9px;padding:22px}
-.event-card .label{display:block;font-size:12px;color:var(--blue);font-weight:800;margin-bottom:8px}
-.event-card strong{display:block;font-size:18px;line-height:1.6}
-.event-card p{font-size:13px;color:var(--muted);margin:0}
-.event-note{padding:20px 0 0;color:#dbe8f1;font-size:13px}
-.status{display:inline-block;background:#eaf2f9;border:1px solid #bad0df;border-radius:100px;padding:5px 16px;color:#234d6b;font-size:13px;font-weight:700}
-.topic{padding:24px 0;border-bottom:1px solid var(--line)}
-.topic p{color:var(--muted);font-size:14px}
-.panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:27px}
-.privacy p{font-size:14px}
-footer{background:var(--deep);color:white;padding:45px 0}
-footer small{display:block;color:#bdcddd;font-size:11px}
-.footer-links{display:flex;flex-wrap:wrap;gap:18px;margin:22px 0;font-size:12px}
-a:focus-visible{outline:3px solid #ffbf70;outline-offset:4px}
-@media(max-width:760px){
-.header-inner{display:block}
-.brand{font-size:14px;margin-bottom:15px}
-.brand small{font-size:9px}
-nav{gap:10px 17px;font-size:11px}
-.hero{padding:64px 0 69px}
-.hero h1{font-size:36px;line-height:1.45}
-.hero p{font-size:14px}
-.buttons{display:grid;grid-template-columns:1fr}
-.btn{width:100%;padding:17px 18px}
-section{padding:53px 0}
-.section-title{gap:12px}
-.section-title .symbol{width:43px;height:43px;font-size:21px}
-.grid,.event-grid{grid-template-columns:1fr}
-.event{padding:23px 19px}
-.event h3{font-size:21px}
-.event-card{padding:19px}
-}
-.card-photo {
-  display: block;
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  border-radius: 8px 8px 0 0;
-  margin-bottom: 22px;
-}
-
-/* スマートフォン表示の調整 */
-@media screen and (max-width: 600px) {
-  .hero {
-    padding: 44px 0 48px !important;
-    background-position: center center;
-  }
-
-  .hero h1 {
-    font-size: 26px !important;
-    line-height: 1.5 !important;
-    letter-spacing: 0 !important;
-    margin: 15px 0 18px !important;
-  }
-
-  .hero h1 span {
-    font-size: inherit !important;
-    line-height: inherit !important;
-  }
-
-  .hero .eyebrow {
-    font-size: 10px !important;
-    line-height: 1.7 !important;
-    letter-spacing: .06em !important;
-  }
-
-  .hero p {
-    font-size: 13px !important;
-    line-height: 1.8 !important;
-    margin-top: 14px !important;
-  }
-
-  .hero .buttons {
-    margin-top: 22px !important;
-    gap: 10px !important;
-  }
-
-  .hero .btn,
-  .hero .buttons .btn {
-    font-size: 13px !important;
-    padding: 13px 15px !important;
-    min-height: 48px;
-  }
-
-  .header-inner {
-    gap: 10px !important;
-  }
-
-  nav {
-    gap: 9px !important;
-    font-size: 11px !important;
-  }
-}
-
-/* スマートフォン版：全体の文字サイズを調整 */
-@media screen and (max-width: 600px) {
-  body {
-    font-size: 13px;
-    line-height: 1.7;
-  }
-
-  .brand { font-size: 14px; }
-  .brand small { font-size: 9px; }
-
-  nav, nav a { font-size: 10px !important; }
-
-  .hero h1 {
-    font-size: 24px !important;
-    line-height: 1.45 !important;
-  }
-
-  .hero .eyebrow { font-size: 9px !important; }
-  .hero p { font-size: 12px !important; }
-
-  h2, .section-title h2 { font-size: 21px !important; }
-  h3, .card h3, .event h3 { font-size: 17px !important; }
-
-  p, .lead, .topic p, .card p, .event p {
-    font-size: 13px;
-    line-height: 1.75;
-  }
-
-  .btn, .hero .btn, .hero .buttons .btn {
-    font-size: 12px !important;
-  }
-
-  small, .note {
-    font-size: 11px;
-  }
-}
-
-/* スマホ版：縦の長さをコンパクトにする */
-@media screen and (max-width: 600px) {
-  .hero {
-    padding: 28px 0 32px !important;
-  }
-
-  .hero h1 {
-    margin: 12px 0 14px !important;
-    line-height: 1.4 !important;
-  }
-
-  .hero p {
-    line-height: 1.65 !important;
-  }
-
-  .hero .buttons {
-    margin-top: 16px !important;
-    gap: 8px !important;
-  }
-
-  .hero .btn {
-    min-height: 42px !important;
-    padding: 10px 13px !important;
-  }
-
-  section {
-    padding-top: 30px !important;
-    padding-bottom: 30px !important;
-  }
-
-  .section-title {
-    margin-bottom: 16px !important;
-  }
-
-  #activities .grid {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 10px !important;
-  }
-
-  #activities .card {
-    display: grid !important;
-    grid-template-columns: 100px minmax(0, 1fr) !important;
-    column-gap: 12px !important;
-    align-content: center !important;
-    padding: 12px !important;
-  }
-
-  #activities .card .card-photo {
-    grid-column: 1 !important;
-    grid-row: 1 / span 3 !important;
-    width: 100% !important;
-    height: 100px !important;
-    object-fit: cover !important;
-    border-radius: 6px !important;
-    margin: 0 !important;
-  }
-
-  #activities .card .number,
-  #activities .card h3,
-  #activities .card p {
-    grid-column: 2 !important;
-    margin-top: 0 !important;
-    margin-bottom: 4px !important;
-  }
-
-  #activities .card .number {
-    font-size: 11px !important;
-  }
-
-  #activities .card h3 {
-    font-size: 15px !important;
-    line-height: 1.4 !important;
-  }
-
-  #activities .card p {
-    font-size: 12px !important;
-    line-height: 1.6 !important;
-  }
-}
-
-/* スマホ版：次回検診をコンパクトに表示 */
-@media screen and (max-width: 600px) {
-  #schedule .event {
-    padding: 17px 13px !important;
-    margin-top: 12px !important;
-    border-radius: 10px !important;
-  }
-
-  #schedule .event-intro {
-    font-size: 10px !important;
-  }
-
-  #schedule .event h3 {
-    font-size: 16px !important;
-    line-height: 1.5 !important;
-    margin: 5px 0 0 !important;
-  }
-
-  #schedule .event-grid {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 7px !important;
-    margin-top: 13px !important;
-  }
-
-  #schedule .event-card {
-    display: grid !important;
-    grid-template-columns: 65px minmax(0, 1fr);
-    align-items: center;
-    gap: 2px 9px;
-    padding: 9px 11px !important;
-    border-radius: 6px !important;
-  }
-
-  #schedule .event-card .label {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    font-size: 11px !important;
-    margin: 0 !important;
-  }
-
-  #schedule .event-card strong {
-    grid-column: 2;
-    font-size: 13px !important;
-    line-height: 1.5 !important;
-  }
-
-  #schedule .event-card .status {
-    grid-column: 2;
-    justify-self: start;
-    padding: 3px 10px !important;
-    font-size: 11px !important;
-  }
-
-  #schedule .event-card p {
-    grid-column: 2;
-    font-size: 11px !important;
-    margin: 0 !important;
-  }
-
-  #schedule .event-note {
-    padding-top: 10px !important;
-    font-size: 11px !important;
-    line-height: 1.5 !important;
-    margin-bottom: 0 !important;
-  }
-
-  #schedule .panel {
-    padding: 14px !important;
-    margin-top: 10px !important;
-  }
-
-  #schedule .panel h3 {
-    font-size: 15px !important;
-    margin-bottom: 5px !important;
-  }
-
-  #schedule .panel p {
-    font-size: 12px !important;
-    line-height: 1.6 !important;
-    margin-bottom: 0 !important;
-  }
-}
-  
-
-.site-summary-images{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 22px}.site-summary-images img{width:100%;height:150px;object-fit:cover;border-radius:8px}.site-brief-event{background:#102a46;color:#fff;border-radius:12px;padding:20px;margin:12px 0}.site-brief-event h3{color:#fff;margin:5px 0;font-size:22px}.site-brief-event p{margin:0 0 12px}.site-ocd-btn{background:#fff!important;color:#102a46!important;border:1px solid #102a46!important}
-@media(max-width:600px){.site-summary-images img{height:85px}.site-summary-images{gap:7px}.site-brief-event{padding:16px}.site-brief-event h3{font-size:18px}}
-
-/* SITE-NAV-V2: shared responsive navigation */
-@media(min-width:901px){
- body.has-site-nav{padding-left:220px}
- .site-sidebar{width:220px;position:fixed;inset:0 auto 0 0;z-index:990;background:#f3f7fb;border-right:1px solid #dbe5ed;overflow-y:auto;padding:25px 13px 20px}
- .site-mobile-menu{display:none}
- .site-sidebar .site-menu-name{font:800 12px/1.65 "Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:#102a46;margin:0 6px 22px}
- .site-sidebar .site-menu-label{font-size:10px;color:#607489;letter-spacing:.12em;margin:12px 8px}
- .site-sidebar a{display:block;padding:10px 11px;margin:2px 0;border-radius:6px;color:#26405b;font-size:12px;text-decoration:none;line-height:1.5}
- .site-sidebar a:hover,.site-sidebar a[aria-current="page"]{background:#dcebf6;color:#102a46;font-weight:800}
- body.has-site-nav header nav{display:none}
-}
-@media(max-width:900px){
- body.has-site-nav{padding-top:49px}
- .site-sidebar{display:none}
- .site-mobile-menu{position:fixed;z-index:999;top:0;left:0;right:0;background:#102a46;color:white;font:500 13px/1.5 "Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
- .site-mobile-menu summary{cursor:pointer;list-style:none;padding:14px 18px;min-height:49px;display:flex;justify-content:space-between;align-items:center}
- .site-mobile-menu summary::-webkit-details-marker{display:none}
- .site-mobile-menu summary:after{content:"☰  メニュー";font-size:12px}
- .site-mobile-menu[open] summary:after{content:"×  閉じる"}
- .site-mobile-menu .site-mobile-links{background:#fff;max-height:calc(100vh - 49px);overflow:auto;box-shadow:0 8px 20px #102a4628;padding:8px 14px}
- .site-mobile-menu a{display:block;padding:12px;border-bottom:1px solid #edf1f5;color:#102a46;text-decoration:none;font-size:13px}
- .site-mobile-menu a[aria-current="page"]{background:#edf5fb;font-weight:800}
- body.has-site-nav header nav{display:none}
-}
-
-
-/* SITE-NAV-V3: navy sidebar and subordinate OCD link */
-@media(min-width:901px){
- .site-sidebar{background:#102a46;border-right:1px solid #284b6c}
- .site-sidebar .site-menu-name{color:#fff}
- .site-sidebar .site-menu-label{color:#a9c6de}
- .site-sidebar a{color:#e4eef6}
- .site-sidebar a:hover{background:#264d70;color:#fff}
- .site-sidebar a[aria-current="page"]{background:#dcebf6;color:#102a46}
- .site-sidebar a.site-subnav{padding-left:28px;font-size:11px;color:#b8d3e8;position:relative}
- .site-sidebar a.site-subnav::before{content:"└";position:absolute;left:12px;color:#87adcb}
- .site-sidebar a.site-subnav[aria-current="page"]{color:#102a46}
- .site-sidebar a.site-parent-active{background:#264d70;color:#fff;font-weight:800}
-}
-@media(max-width:900px){
- .site-mobile-menu .site-mobile-links a.site-subnav{padding-left:34px;font-size:12px;color:#486984;background:#f2f6fa}
- .site-mobile-menu .site-mobile-links a.site-subnav::before{content:"└ ";color:#6386a3}
- .site-mobile-menu .site-mobile-links a.site-subnav[aria-current="page"]{background:#dcebf6;color:#102a46}
-}
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css">
 </head>
-<body class="has-site-nav">
-<aside class="site-sidebar" aria-label="サイトメニュー"><div class="site-menu-name">兵庫野球・スポーツ<br>障害予防ネットワーク</div><div class="site-menu-label">MENU</div><a href="./index.html" aria-current="page">ホーム</a>
-<a href="./about.html">団体紹介</a>
-<a href="./activities.html">活動紹介</a>
-<a href="./screening.html">次回検診</a>
-<a href="./sports.html">スポーツ障害</a>
-<a href="./injuries.html" class="site-subnav">離断性骨軟骨炎（OCD）</a>
-<a href="./consent.html">同意書・データ利用</a>
-<a href="./contact.html">お問い合わせ</a>
-<a href="./privacy.html">個人情報保護方針</a>
-<a href="./optout.html">研究情報公開</a></aside>
-<details class="site-mobile-menu"><summary>兵庫野球・スポーツ障害予防ネットワーク</summary><nav class="site-mobile-links" aria-label="スマートフォンメニュー"><a href="./index.html" aria-current="page">ホーム</a>
-<a href="./about.html">団体紹介</a>
-<a href="./activities.html">活動紹介</a>
-<a href="./screening.html">次回検診</a>
-<a href="./sports.html">スポーツ障害</a>
-<a href="./injuries.html" class="site-subnav">離断性骨軟骨炎（OCD）</a>
-<a href="./consent.html">同意書・データ利用</a>
-<a href="./contact.html">お問い合わせ</a>
-<a href="./privacy.html">個人情報保護方針</a>
-<a href="./optout.html">研究情報公開</a></nav></details>
-
-
-<header>
-<div class="wrap header-inner">
-<a class="brand" href="#top">
-兵庫野球・スポーツ障害予防ネットワーク
-<small>Baseball &amp; Sports Injury Prevention – Hyogo</small>
-</a>
-<nav>
-<a href="#about">団体紹介</a>
-<a href="#activities">検診活動</a>
-<a href="#schedule">次回検診</a>
-<a href="#injuries">スポーツ障害</a>
-<a href="#contact">お問い合わせ</a>
-</nav>
-</div>
+<body id="top">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="./index.html"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0d2a4a"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13.5 13.5c4.2 5.6 4.2 15.4 0 21M34.5 13.5c-4.2 5.6-4.2 15.4 0 21" fill="none" stroke="#f39a2b" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.6 2.4"/><path d="M24 17.5v13M17.5 24h13" stroke="#1f6fa8" stroke-width="3.2" stroke-linecap="round"/></svg><span class="logo-text"><strong><span>兵庫野球・スポーツ</span><span>障害予防ネットワーク</span></strong><small>Baseball &amp; Sports Injury Prevention – Hyogo</small></span></a>
+    <nav class="gnav" aria-label="メインメニュー">
+      <ul><li><a href="./index.html" aria-current="page">ホーム</a></li><li><a href="./about.html">団体紹介</a></li><li><a href="./activities.html">活動紹介</a></li><li><a href="./sports.html">スポーツ障害</a><ul class="sub"><li><a href="./injuries.html">離断性骨軟骨炎（OCD）</a></li></ul></li><li><a href="./consent.html">同意書・データ利用</a></li><li><a href="./contact.html">お問い合わせ</a></li></ul>
+      <a class="cta" href="./screening.html">次回検診のご案内</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><span class="bars"><i></i><i></i><i></i></span>メニュー</button>
+  </div>
+  <div class="drawer" id="drawer"><nav class="panel-nav" aria-label="スマートフォンメニュー"><ul><li><a href="./index.html" aria-current="page">ホーム</a></li><li><a href="./about.html">団体紹介</a></li><li><a href="./activities.html">活動紹介</a></li><li><a href="./sports.html">スポーツ障害</a></li><li><a class="sub" href="./injuries.html">└ 離断性骨軟骨炎（OCD）</a></li><li><a href="./consent.html">同意書・データ利用</a></li><li><a href="./contact.html">お問い合わせ</a></li><li><a href="./privacy.html">個人情報保護方針</a></li><li><a href="./optout.html">研究情報公開</a></li></ul><a class="drawer-cta" href="./screening.html">次回検診のご案内</a></nav></div>
 </header>
-
-<main id="top">
-
-<div class="hero">
-<div class="wrap">
-<div class="eyebrow">BASEBALL &amp; SPORTS INJURY PREVENTION – HYOGO</div>
-<h1>スポーツ障害の予防と<br><span>早期発見のために。</span></h1>
-<p>兵庫野球・スポーツ障害予防ネットワークは、年に数回のメディカルチェックを実施し、アマチュアアスリートのスポーツ障害の予防と早期発見に取り組んでいます。</p>
-<div class="buttons">
-<a class="btn" href="#schedule">次回の検診予定を見る →</a>
-<a class="btn secondary" href="#activities">私たちの活動について →</a>
-</div>
-</div>
-</div>
-
-<section id="about"><div class="wrap"><div class="section-title"><span class="symbol" aria-hidden="true">♧</span><h2>団体について</h2></div><p class="lead">野球をはじめとするアマチュアアスリートが、健康に長く競技を続けられる環境づくりを目指しています。</p><a class="btn blue" href="./about.html">団体紹介を見る →</a></div></section>
-
-<section class="alt" id="activities"><div class="wrap"><div class="section-title"><span class="symbol" aria-hidden="true">✚</span><h2>メディカルチェック・検診活動</h2></div><p class="lead">メディカルチェック、医療機関への連携、スポーツ障害予防に関する研究に取り組んでいます。</p><div class="site-summary-images"><img src="./echo.jpg" alt="メディカルチェック"><img src="./Hospital.jpg" alt="医療機関への連携"><img src="./reserch.jpg" alt="研究活動"></div><a class="btn blue" href="./activities.html">活動紹介を見る →</a></div></section>
-
-<section id="schedule"><div class="wrap"><div class="section-title"><span class="symbol" aria-hidden="true">▦</span><h2>次回の検診予定</h2></div><div class="site-brief-event"><div class="event-intro">NEXT MEDICAL CHECK</div><h3>2027年3月7日（日）</h3><p>兵庫県立リハビリテーション中央病院</p><span class="status">受付準備中</span></div><p><a class="btn blue" href="./screening.html">検診案内を見る →</a></p></div></section>
-
-
-<section class="alt" id="injuries"><div class="wrap"><div class="section-title"><span class="symbol" aria-hidden="true">♡</span><h2>スポーツ障害について</h2></div><p class="lead">野球肘は投球動作によって肘に生じる障害の総称です。原因と予防、早期発見の重要性をご紹介します。</p><p><a class="btn blue" href="./sports.html">野球肘について見る →</a> <a class="btn secondary site-ocd-btn" href="./injuries.html">OCDの詳細を見る →</a></p></div></section>
-  
-<section id="consent">
-  <div class="wrap">
-    <div class="section-title">
-      <span class="symbol" aria-hidden="true">✓</span>
-      <h2>同意書・データ利用について</h2>
+<main id="main">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="eyebrow">Baseball &amp; Sports Injury Prevention – Hyogo</div>
+    <h1 class="hero-title"><span>兵庫野球・</span><span>スポーツ障害</span><br><span><span class="accent">予防</span>ネットワーク</span></h1>
+    <p class="hero-tagline"><span>スポーツ障害の予防と</span><span>早期発見のために。</span></p>
+    <p class="hero-desc">兵庫野球・スポーツ障害予防ネットワークは、年に数回のメディカルチェックを実施し、アマチュアアスリートのスポーツ障害の予防と早期発見に取り組んでいます。</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#schedule">次回の検診予定を見る <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-ghost-light" href="#activities">私たちの活動について <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-
-    <p class="lead">検診への参加同意や、取得した情報の利用についてご案内します。</p>
-
-    <p>
-      <a class="btn blue" href="./consent.html">同意書・データ利用について詳しく見る →</a>
-    </p>
-
-    <p>
-      <a href="./optout.html">研究情報公開・オプトアウトについて →</a>
-    </p>
   </div>
 </section>
 
-<section class="alt" id="contact">
-  <div class="wrap">
-    <div class="section-title">
-      <span class="symbol" aria-hidden="true">✉</span>
-      <h2>お問い合わせ</h2>
+<div class="next-card">
+  <div class="container">
+    <div class="inner">
+      <div class="next-label">NEXT MEDICAL CHECK<b>次回の検診予定</b></div>
+      <div>
+        <div class="next-date">2027年3月7日（日）</div>
+        <div class="next-place"><span>兵庫県立リハビリテーション中央病院</span><span class="status">受付準備中</span></div>
+      </div>
+      <a class="btn btn-navy" href="./screening.html">検診案内を見る <span class="arrow" aria-hidden="true">→</span></a>
     </div>
-    <p class="lead">検診への参加や団体の活動に関するお問い合わせはこちらからご案内しています。</p>
-    <p><a class="btn blue" href="./contact.html">お問い合わせページを見る →</a></p>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal"><img src="./stadium.jpg" alt="" loading="lazy"><span class="badge">ABOUT US</span></div>
+    <div class="about-copy reveal">
+      <div class="eyebrow">About</div>
+      <h2>団体について</h2>
+      <p class="lead">野球をはじめとするアマチュアアスリートが、健康に長く競技を続けられる環境づくりを目指しています。</p>
+      <a class="btn btn-navy" href="./about.html">団体紹介を見る <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
-<section id="privacy" class="privacy">
-  <div class="wrap">
-    <div class="section-title">
-      <span class="symbol" aria-hidden="true">▣</span>
-      <h2>個人情報の取扱い</h2>
+<section class="section tint" id="activities">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Activities</div>
+      <h2>メディカルチェック・検診活動</h2>
+      <p class="lead">メディカルチェック、医療機関への連携、スポーツ障害予防に関する研究に取り組んでいます。</p>
     </div>
+    <div class="cards-3">
+      <a class="act-card reveal" href="./activities.html" style="text-decoration:none"><div class="ph"><img src="./echo.jpg" alt="メディカルチェック" loading="lazy"><span class="num">01 / CHECK</span></div><div class="body"><h3>メディカルチェック</h3></div></a>
+      <a class="act-card reveal" href="./activities.html" style="text-decoration:none"><div class="ph"><img src="./Hospital.jpg" alt="医療機関への連携" loading="lazy"><span class="num">02 / SUPPORT</span></div><div class="body"><h3>医療機関への連携</h3></div></a>
+      <a class="act-card reveal" href="./activities.html" style="text-decoration:none"><div class="ph"><img src="./reserch.jpg" alt="研究活動" loading="lazy"><span class="num">03 / RESEARCH</span></div><div class="body"><h3>研究活動</h3></div></a>
+    </div>
+    <div class="center mt-l"><a class="btn btn-navy" href="./activities.html">活動紹介を見る <span class="arrow" aria-hidden="true">→</span></a></div>
+  </div>
+</section>
 
-    <p class="lead">検診参加申込やお問い合わせで取得する個人情報は、利用目的に応じて適切に管理します。</p>
+<section class="section" id="schedule">
+  <div class="container">
+    <div class="schedule-band reveal">
+      <div class="eyebrow">Next Medical Check</div>
+      <h2>次回の検診予定</h2>
+      <div class="big-date">2027年3月7日<small>（日）</small></div>
+      <div class="venue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>兵庫県立リハビリテーション中央病院</div>
+      <div class="btn-row" style="align-items:center">
+        <span class="status">受付準備中</span>
+        <a class="btn btn-primary" href="./screening.html">検診案内を見る <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <p>
-      <a class="btn blue" href="./privacy.html">個人情報保護方針を見る →</a>
-    </p>
+<section class="section tint" id="injuries">
+  <div class="container feature">
+    <div class="reveal">
+      <div class="eyebrow">Sports Injuries</div>
+      <div class="sec-head" style="margin-bottom:24px"><h2>スポーツ障害について</h2></div>
+      <p class="lead">野球肘は投球動作によって肘に生じる障害の総称です。原因と予防、早期発見の重要性をご紹介します。</p>
+      <div class="btn-row" style="margin-top:30px">
+        <a class="btn btn-navy" href="./sports.html">野球肘について見る <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="./injuries.html">OCDの詳細を見る <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="figure reveal"><img src="./baseball_elbow_types.jpg" alt="野球肘の種類：内側型・外側型・後方型" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section" id="info">
+  <div class="container">
+    <div class="sec-head reveal"><div class="eyebrow">Information</div><h2>ご参加にあたって</h2></div>
+    <div class="info-grid">
+      <div class="info-card reveal" id="consent">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></svg></div>
+        <h3>同意書・データ利用について</h3>
+        <p>検診への参加同意や、取得した情報の利用についてご案内します。</p>
+        <div class="links">
+          <a class="text-link" href="./consent.html">同意書・データ利用について詳しく見る →</a>
+          <a class="text-link" href="./optout.html">研究情報公開・オプトアウトについて →</a>
+        </div>
+      </div>
+      <div class="info-card reveal" id="contact">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>お問い合わせ</h3>
+        <p>検診への参加や団体の活動に関するお問い合わせはこちらからご案内しています。</p>
+        <div class="links"><a class="text-link" href="./contact.html">お問い合わせページを見る →</a></div>
+      </div>
+      <div class="info-card reveal" id="privacy">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>個人情報の取扱い</h3>
+        <p>検診参加申込やお問い合わせで取得する個人情報は、利用目的に応じて適切に管理します。</p>
+        <div class="links"><a class="text-link" href="./privacy.html">個人情報保護方針を見る →</a></div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
-
-<footer>
-<div class="wrap">
-<strong>兵庫野球・スポーツ障害予防ネットワーク</strong>
-<small>Baseball &amp; Sports Injury Prevention – Hyogo</small>
-<div class="footer-links">
-<a href="#about">団体紹介</a>
-<a href="#activities">検診活動</a>
-<a href="#schedule">次回検診</a>
-<a href="#injuries">スポーツ障害</a>
-<a href="#contact">お問い合わせ</a>
-<a href="#privacy">個人情報の取扱い</a>
-</div>
-<small>© 2026 Baseball &amp; Sports Injury Prevention – Hyogo</small>
-</div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="./index.html"><svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0d2a4a"/><circle cx="24" cy="24" r="16" fill="#fff"/><path d="M13.5 13.5c4.2 5.6 4.2 15.4 0 21M34.5 13.5c-4.2 5.6-4.2 15.4 0 21" fill="none" stroke="#f39a2b" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.6 2.4"/><path d="M24 17.5v13M17.5 24h13" stroke="#1f6fa8" stroke-width="3.2" stroke-linecap="round"/></svg><span class="logo-text"><strong><span>兵庫野球・スポーツ</span><span>障害予防ネットワーク</span></strong><small>Baseball &amp; Sports Injury Prevention – Hyogo</small></span></a>
+        <p>お問い合わせ：<a class="mail" href="mailto:bsip.hyogo@gmail.com">bsip.hyogo@gmail.com</a></p>
+      </div>
+      <div class="footer-nav">
+        <div><h4>ABOUT</h4><ul>
+          <li><a href="./index.html">ホーム</a></li>
+          <li><a href="./about.html">団体紹介</a></li>
+          <li><a href="./activities.html">活動紹介</a></li>
+        </ul></div>
+        <div><h4>MEDICAL CHECK</h4><ul>
+          <li><a href="./screening.html">次回検診</a></li>
+          <li><a href="./sports.html">スポーツ障害</a></li>
+          <li><a href="./injuries.html">離断性骨軟骨炎（OCD）</a></li>
+        </ul></div>
+        <div><h4>INFORMATION</h4><ul>
+          <li><a href="./consent.html">同意書・データ利用</a></li>
+          <li><a href="./contact.html">お問い合わせ</a></li>
+          <li><a href="./privacy.html">個人情報保護方針</a></li>
+          <li><a href="./optout.html">研究情報公開</a></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="copyright"><span>© 2026 Baseball &amp; Sports Injury Prevention – Hyogo</span><a class="to-top" href="#top">ページの先頭へ ↑</a></div>
+  </div>
 </footer>
+<script src="./assets/site.js"></script>
 </body>
 </html>
