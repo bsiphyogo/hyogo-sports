@@ -84,6 +84,10 @@ textarea{min-height:80px;resize:vertical}
 .pitchnote{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:12px;border:2px solid var(--blue);background:var(--sky);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--navy)}
 .pitchnote .tag{background:var(--blue);color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 11px}
 .pitchnote b{color:var(--blue);font-size:15px}
+.duty{border:2px solid var(--navy);border-radius:12px;padding:14px 16px;margin-bottom:14px;background:#fff;font-size:14.5px}
+.duty b{color:var(--navy);display:block;margin-bottom:6px;font-size:15px}
+.duty ol{margin:0;padding-left:1.4em}
+.duty li{margin:3px 0}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .agree input{width:20px;height:20px;margin-top:4px;flex-shrink:0}
 .loading{text-align:center;color:var(--muted);padding:40px 0}
@@ -200,6 +204,7 @@ dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
       <label class="agree" style="margin-top:14px"><input type="checkbox" id="agree"><span><a id="privacyLink" href="#" target="_blank" rel="noopener">個人情報保護方針</a>を確認し、予約に必要な情報の取り扱いに同意します。<span class="req">必須</span></span></label>
     </section>
 
+    <div class="duty" id="dutyBox" style="display:none"><b id="dutyTitle"></b><ol id="dutyList"></ol></div>
     <div class="notice warn" id="monshinBox" style="display:none;font-size:14.5px"><b>事前問診のお願い</b><br><span id="monshinText"></span></div>
     <button class="btn main" type="submit" id="submitBtn">入力内容を確認する</button>
     <div class="btns" id="manageBtns" style="display:none;margin-top:12px">
@@ -265,6 +270,7 @@ function renderHeader(d){
     lv.style.display='';
   }
   if(d.privacyUrl)$('privacyLink').href=d.privacyUrl;
+  if(d.duty){$('dutyTitle').textContent=d.duty.title;$('dutyList').innerHTML=d.duty.items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');$('dutyBox').style.display='';}
   if(d.monshin){$('monshinText').textContent=d.monshin;$('monshinBox').style.display='';}
   if(d.consent){
     $('consentTitle').textContent=d.consent.title;$('consentQ').textContent=d.consent.question;
@@ -411,6 +417,7 @@ function finish(r,title){
   if(r.summary)h+='<p>時間枠：'+esc(r.summary)+'</p>';
   h+=r.mailed?'<p>確認メールをお送りしました。届かない場合は迷惑メールフォルダもご確認ください。</p>':'<div class="notice warn">確認メールを送信できませんでした。予約番号を控えてください。</div>';
   h+='<p class="hint">予約番号は変更・キャンセルのときに必要です。</p>';
+  if(info&&info.duty)h+='<div class="duty" style="text-align:left;margin-top:14px"><b>'+esc(info.duty.title)+'</b><ol>'+info.duty.items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ol></div>';
   if(info&&info.monshin)h+='<div class="notice warn" style="text-align:left;margin-top:14px"><b>事前問診のお願い</b><br>'+esc(info.monshin)+'</div>';
   h+='<div class="btns" style="margin-top:16px"><a class="btn ghost" href="'+APP+'?page=manage">予約の確認・変更</a></div>';
   $('done').innerHTML=h;show('done',true);window.scrollTo({top:0});
