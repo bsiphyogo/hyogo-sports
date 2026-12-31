@@ -10,6 +10,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/style.css?v=20261231">
+<style>
+/* Home only — Pitch in Motion */
+.hero.hero-motion{isolation:isolate}
+.hero-motion .hero-bg{animation:none;transform:scale(1.03);background-position:center 52%}
+.hero-motion::before{background:linear-gradient(100deg,rgba(7,26,48,.98) 0%,rgba(7,26,48,.91) 40%,rgba(7,26,48,.57) 72%,rgba(7,26,48,.48) 100%)}
+.hero-motion .hero-inner{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:center;gap:12px;padding:86px 0 146px}
+.hero-motion .hero-copy{position:relative;z-index:2;min-width:0}
+.hero-motion .hero-title{font-size:clamp(32px,3.8vw,50px);line-height:1.27;margin-bottom:22px}
+.hero-motion .hero-desc{max-width:560px;margin-bottom:30px}
+.hero-motion .hero-tagline{font-size:clamp(19px,2vw,25px)}
+.pitch-motion{position:relative;min-width:0;aspect-ratio:1.15;isolation:isolate;pointer-events:none}
+.pitch-motion canvas{position:absolute;inset:0;width:100%;height:100%}
+.pitch-replay{position:absolute;right:5%;bottom:8%;z-index:1;pointer-events:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(206,231,250,.38);color:#edf6ff;background:rgba(7,26,48,.7);padding:7px 12px;border-radius:999px;font:600 12px/1.4 var(--jp);cursor:pointer;transition:background .2s,border-color .2s}
+.pitch-replay[hidden]{display:none}
+.pitch-replay:hover{background:#1c4470;border-color:#f39a2b}
+.pitch-replay span{font-size:17px;line-height:1}
+.hero-motion .hero-copy>*{animation:none}
+@media (prefers-reduced-motion:no-preference){
+  .hero-motion .hero-copy>.eyebrow{animation:pitch-copy-in .65s cubic-bezier(.2,.8,.2,1) both}
+  .hero-motion .hero-title{animation:pitch-copy-in .7s .12s cubic-bezier(.2,.8,.2,1) both}
+  .hero-motion .hero-tagline{animation:pitch-copy-in .7s .24s cubic-bezier(.2,.8,.2,1) both}
+  .hero-motion .hero-badges{animation:pitch-copy-in .7s .28s cubic-bezier(.2,.8,.2,1) both}
+  .hero-motion .hero-desc{animation:pitch-copy-in .7s .34s cubic-bezier(.2,.8,.2,1) both}
+  .hero-motion .btn-row{animation:pitch-copy-in .7s .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes pitch-copy-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media(max-width:900px){
+  .hero-motion .hero-inner{grid-template-columns:1fr;gap:0;padding:65px 0 118px}
+  .hero-motion .hero-title{font-size:clamp(30px,5.9vw,50px)}
+  .hero-motion .hero-desc{max-width:650px}
+  .pitch-motion{width:min(100%,510px);height:250px;aspect-ratio:auto;margin:0 auto -10px}
+  .hero-motion::before{background:linear-gradient(180deg,rgba(7,26,48,.94),rgba(7,26,48,.88) 50%,rgba(7,26,48,.53) 100%)}
+}
+@media(max-width:600px){
+  .hero-motion .hero-inner{padding:50px 0 104px}
+  .hero-motion .hero-title{font-size:clamp(25px,7.5vw,34px)}
+  .hero-motion .hero-tagline{font-size:19px}
+  .hero-motion .hero-desc{margin-bottom:24px}
+  .pitch-motion{height:205px;margin-top:4px;margin-bottom:-12px}
+  .pitch-replay{bottom:3%;right:1%}
+}
+@media(prefers-reduced-motion:reduce){.pitch-replay{display:none!important}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">本文へスキップ</a>
@@ -25,9 +68,10 @@
 </header>
 <div class="drawer" id="drawer"><nav class="panel-nav" aria-label="スマートフォンメニュー"><ul><li><a href="./index.html" aria-current="page">ホーム</a></li><li><a href="./about.html">団体紹介</a></li><li><a href="./activities.html">活動紹介</a></li><li><a href="./sports.html">スポーツ障害</a></li><li><a class="sub" href="./injuries.html">└ 離断性骨軟骨炎（OCD）</a></li><li><a href="./consent.html">同意書・データ利用</a></li><li><a href="./contact.html">お問い合わせ</a></li><li><a href="./privacy.html">個人情報保護方針</a></li><li><a href="./optout.html">研究情報公開</a></li></ul><a class="drawer-cta" href="./screening.html">次回検診のご案内</a></nav></div>
 <main id="main">
-<section class="hero">
+<section class="hero hero-motion">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="container hero-inner">
+    <div class="hero-copy">
     <div class="eyebrow">Baseball &amp; Sports Injury Prevention – Hyogo</div>
     <h1 class="hero-title"><span>兵庫野球・</span><span>スポーツ障害</span><br><span><span class="accent">予防</span>ネットワーク</span></h1>
     <p class="hero-tagline"><span>スポーツ障害の予防と</span><span>早期発見のために。</span></p>
@@ -35,6 +79,11 @@
     <p class="hero-desc">兵庫野球・スポーツ障害予防ネットワークは、年に数回のメディカルチェックを実施し、アマチュアアスリートのスポーツ障害の予防と早期発見に取り組んでいます。</p>
     <div class="btn-row">
       <a class="btn btn-ghost btn-ghost-light" href="#activities">私たちの活動について <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    </div>
+    <div class="pitch-motion">
+      <canvas id="pitch-canvas" aria-hidden="true"></canvas>
+      <button type="button" class="pitch-replay" id="pitch-replay" hidden><span aria-hidden="true">↻</span> リプレイ</button>
     </div>
   </div>
 </section>
@@ -172,5 +221,139 @@
   </div>
 </footer>
 <script src="./assets/site.js?v=20261231"></script>
+<script>
+/* A short, self-contained baseball flight animation; no dependencies. */
+(function(){
+  'use strict';
+  var canvas=document.getElementById('pitch-canvas'), replay=document.getElementById('pitch-replay');
+  if(!canvas || !canvas.getContext) return;
+  var ctx=canvas.getContext('2d'); if(!ctx) return;
+  var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var w=0,h=0,dpr=1,frame=0,start=0,elapsed=0,running=false;
+  var duration=3800, TAU=Math.PI*2;
+  function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+  function bez(a,b,c,d,t){var s=1-t;return s*s*s*a+3*s*s*t*b+3*s*t*t*c+t*t*t*d}
+  function path(t){
+    return {x:bez(w*.03,w*.20,w*.58,w*.70,t),y:bez(h*.80,h*.92,h*.04,h*.40,t)};
+  }
+  function stroke(color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+  function line(x,y,X,Y){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y)}
+  function ball(x,y,r,angle){
+    ctx.save();ctx.translate(x,y);
+    var halo=ctx.createRadialGradient(0,0,r*.4,0,0,r*2.5);
+    halo.addColorStop(0,'rgba(245,172,74,.30)');halo.addColorStop(1,'rgba(243,154,43,0)');
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,r*2.5,0,TAU);ctx.fill();
+    var g=ctx.createRadialGradient(-r*.36,-r*.43,r*.06,r*.12,r*.16,r*1.07);
+    g.addColorStop(0,'#fffaf0');g.addColorStop(.43,'#f8f5eb');g.addColorStop(.73,'#c5ced0');g.addColorStop(1,'#516579');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();
+    ctx.save();ctx.clip();ctx.rotate(angle);
+    // Leather seams, paired stitches, and grain in the same rotating coordinate system.
+    for(var side=-1;side<=1;side+=2){
+      var a={x:side*.44,y:-1.03},b={x:side*.04,y:-.35},c={x:side*.04,y:.35},d={x:side*.44,y:1.03};
+      function seam(t){return {x:bez(a.x,b.x,c.x,d.x,t)*r,y:bez(a.y,b.y,c.y,d.y,t)*r}}
+      ctx.beginPath();ctx.moveTo(a.x*r,a.y*r);ctx.bezierCurveTo(b.x*r,b.y*r,c.x*r,c.y*r,d.x*r,d.y*r);
+      stroke('rgba(115,64,56,.60)',Math.max(.6,r*.019));
+      for(var i=1;i<20;i++){
+        var t=i/20,p=seam(t),q=seam(Math.min(1,t+.01));
+        var dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+        for(var j=-1;j<=1;j+=2){
+          line(p.x+nx*r*.012*j-dx*.5,p.y+ny*r*.012*j-dy*.5,p.x+nx*r*.075*j+dx*.5,p.y+ny*r*.075*j+dy*.5);
+          stroke('#a33b37',Math.max(.9,r*.027));
+        }
+      }
+    }
+    for(var k=0;k<150;k++){
+      var a1=k*2.399963, rr=r*.99*Math.sqrt((k+.5)/150);
+      ctx.fillStyle=k%2?'rgba(45,59,65,.095)':'rgba(255,255,255,.25)';
+      ctx.fillRect(Math.cos(a1)*rr,Math.sin(a1)*rr,Math.max(.6,r*.01),Math.max(.6,r*.01));
+    }
+    ctx.restore();
+    ctx.beginPath();ctx.arc(0,0,r-.5,0,TAU);stroke('rgba(255,255,255,.55)',1);
+    ctx.restore();
+  }
+  function draw(ms){
+    if(!w||!h)return;
+    ctx.clearRect(0,0,w,h);
+    var u=clamp(ms/duration,0,1), t=1-Math.pow(1-clamp(u/.81,0,1),3);
+    var end=path(1), rr=Math.min(w,h)*.145, min=Math.min(w,h);
+    // Soft spotlight and understated field markings behind the pitch.
+    var glow=ctx.createRadialGradient(end.x,end.y,0,end.x,end.y,min*.62);
+    glow.addColorStop(0,'rgba(31,111,168,.22)');glow.addColorStop(.65,'rgba(31,111,168,.05)');glow.addColorStop(1,'rgba(31,111,168,0)');
+    ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+    ctx.save();ctx.translate(end.x,end.y);
+    var appear=clamp((u-.08)*3,0,1);
+    ctx.globalAlpha=.9*appear;
+    for(var r=1;r<=3;r++){
+      ctx.beginPath();ctx.arc(0,0,rr*(1.52+r*.55),0,TAU);
+      stroke('rgba(154,207,244,'+(.22-r*.035)+')',1);
+    }
+    ctx.beginPath();ctx.arc(0,0,rr*2.58,-1.75+u*.85,-.18+u*.85);stroke('#f39a2b',1.6);
+    ctx.beginPath();ctx.arc(0,0,rr*2.05,1.0+u*.5,2.3+u*.5);stroke('rgba(153,211,249,.72)',1.4);
+    for(var i=0;i<48;i++){
+      var angle=i*TAU/48, a=rr*2.72, b=a+(i%4===0?7:3);
+      line(Math.cos(angle)*a,Math.sin(angle)*a,Math.cos(angle)*b,Math.sin(angle)*b);
+      stroke(i%4===0?'rgba(221,240,255,.55)':'rgba(154,207,244,.22)',1);
+    }
+    for(var n=0;n<4;n++){
+      var theta=n*Math.PI/2,rad=rr*3.04;
+      var X=Math.cos(theta)*rad,Y=Math.sin(theta)*rad;
+      line(X-4,Y,X+4,Y);stroke('rgba(159,208,242,.6)',1);
+      line(X,Y-4,X,Y+4);stroke('rgba(159,208,242,.6)',1);
+    }
+    ctx.restore();
+    // Fine dotted reference path, then the illuminated actual trail.
+    ctx.setLineDash([2,7]);ctx.beginPath();
+    for(var j=0;j<=60;j++){var p=path(j/60);j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}
+    stroke('rgba(176,220,249,.46)',1.2);ctx.setLineDash([]);
+    var count=64;
+    for(var a=0;a<count;a++){
+      var z0=t*a/count,z1=t*(a+1)/count,p0=path(z0),p1=path(z1),f=z1;
+      if(t===0)break;
+      ctx.lineCap='round';line(p0.x,p0.y,p1.x,p1.y);
+      stroke('rgba(243,154,43,'+(.10+f*.18)+')',2+f*13);
+      line(p0.x,p0.y,p1.x,p1.y);stroke('rgba(243,154,43,'+(.15+f*.62)+')',1+f*2.8);
+      line(p0.x,p0.y-1,p1.x,p1.y-1);stroke('rgba(255,238,211,'+(.04+f*.66)+')',.8+f*.65);
+    }
+    // A few parallel, fading speed lines give the trajectory depth without covering copy.
+    for(var l=0;l<12;l++){
+      var tt=clamp(t-(l+1)*.041,0,1), p2=path(tt);
+      if(tt<=0)continue;
+      var off=(l%3-1)*min*.049, length=11+(l%4)*10;
+      line(p2.x-length,p2.y+off+length*.18,p2.x,p2.y+off);
+      stroke(l%3===0?'rgba(243,154,43,.38)':'rgba(166,214,246,.23)',l%3===0?1.7:1);
+      ctx.fillStyle=l%3===0?'#f39a2b':'rgba(166,214,246,.7)';ctx.beginPath();ctx.arc(p2.x,p2.y+off,l%3===0?1.8:1.1,0,TAU);ctx.fill();
+    }
+    var pos=path(t);
+    ball(pos.x,pos.y,rr*(.19+.81*t),-2.2+TAU*1.66*t);
+  }
+  function size(){
+    var rect=canvas.getBoundingClientRect();
+    dpr=Math.min(window.devicePixelRatio||1,2);w=rect.width;h=rect.height;
+    if(!w||!h)return;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);draw(elapsed);
+  }
+  function tick(now){
+    if(!running)return;
+    elapsed=Math.min(now-start,duration);draw(elapsed);
+    if(elapsed<duration)frame=requestAnimationFrame(tick);else running=false;
+  }
+  function finish(){cancelAnimationFrame(frame);running=false;elapsed=duration;draw(elapsed)}
+  function play(){
+    if(motion.matches){finish();return}
+    cancelAnimationFrame(frame);running=true;elapsed=0;start=performance.now();
+    draw(0);frame=requestAnimationFrame(tick);
+  }
+  size();
+  if(replay){replay.hidden=motion.matches;replay.addEventListener('click',play)}
+  if(motion.matches)finish();else play();
+  function preference(){if(replay)replay.hidden=motion.matches;if(motion.matches)finish()}
+  if(motion.addEventListener)motion.addEventListener('change',preference);
+  else if(motion.addListener)motion.addListener(preference);
+  if('ResizeObserver' in window){new ResizeObserver(size).observe(canvas)}else window.addEventListener('resize',size);
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&running)finish()});
+})();
+</script>
 </body>
 </html>
+
