@@ -414,3 +414,38 @@ tr:last-child td{border-bottom:0}
 .duty-steps li{display:flex;align-items:flex-start;gap:14px;background:var(--bg);border-radius:12px;padding:14px 18px;font-weight:500;color:var(--navy)}
 .duty-steps .dn{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-family:var(--en);font-weight:700;display:grid;place-items:center;font-size:16px}
 .duty-steps li span:last-child{padding-top:2px}
+
+/* ---------- 医療者の団体であることを示す ---------- */
+.hero-badges{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.hero-badges li{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+.hero-badges li::before{content:"";width:16px;height:16px;flex-shrink:0;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='%23071a30' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.medical{background:#fff}
+.medical-head{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-bottom:46px}
+.medical-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+.stat{background:var(--navy);color:#fff;border-radius:16px;padding:22px 12px;text-align:center}
+.stat b{display:block;font-family:var(--en);font-size:46px;line-height:1;font-weight:700;color:#fff}
+.stat b small{font-family:var(--jp);font-size:15px;margin-left:2px;color:#cfe0ee}
+.stat span{display:block;margin-top:10px;font-weight:700;font-size:14px;color:#cfe0ee}
+.stats-note{grid-column:1/-1;margin:4px 0 0;font-size:12.5px;color:var(--muted);text-align:right}
+.stats-row{max-width:620px;margin-top:22px}
+.mpoints{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mpoint{background:var(--bg);border-radius:var(--radius);padding:30px 28px;border-top:4px solid var(--blue)}
+.mpoint h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.mpoint p{margin:0;color:#3d5368;font-size:15px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.principles>div{background:var(--bg);border-radius:12px;padding:20px 22px}
+.principles b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+.principles p{margin:0;font-size:14.5px;color:#3d5368}
+.about-team .eyebrow,.panel .eyebrow{margin-bottom:8px}
+@media (max-width:900px){
+  .medical-head{grid-template-columns:1fr;gap:28px}
+  .mpoints,.principles{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .hero-badges{gap:8px;margin-bottom:24px}
+  .hero-badges li{font-size:12.5px;padding:6px 12px}
+  .stat{padding:18px 6px}
+  .stat b{font-size:38px}
+}
+.nowrap-parts span{display:inline-block}

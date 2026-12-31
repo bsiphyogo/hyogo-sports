@@ -214,11 +214,12 @@ dl.sum dd{margin:0;font-weight:700;white-space:pre-line}
       <label class="f" for="note">備考（任意）</label>
       <textarea id="note" maxlength="500" placeholder="到着予定時刻、学年構成、ご質問など"></textarea>
       <p class="hint">病歴・診断名・検査結果などの健康情報は記入しないでください。</p>
-      <label class="agree" style="margin-top:14px"><input type="checkbox" id="agree"><span><a id="privacyLink" href="#" target="_blank" rel="noopener">個人情報保護方針</a>を確認し、予約に必要な情報の取り扱いに同意します。<span class="req">必須</span></span></label>
+      <label class="agree" style="margin-top:14px"><input type="checkbox" id="agree"><span><a id="privacyLink" href="https://bsiphyogo.github.io/hyogo-sports/privacy.html" target="_blank" rel="noopener">個人情報保護方針</a>を確認し、予約に必要な情報の取り扱いに同意します。<span class="req">必須</span></span></label>
     </section>
 
     <div class="duty" id="dutyBox" style="display:none"><b id="dutyTitle"></b><ol id="dutyList"></ol></div>
     <div class="notice warn" id="monshinBox" style="display:none;font-size:14.5px"><b>事前問診のお願い</b><br><span id="monshinText"></span></div>
+    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>ウェブサイト（入力しないでください）<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn main" type="submit" id="submitBtn">入力内容を確認する</button>
     <div class="btns" id="manageBtns" style="display:none;margin-top:12px">
       <button class="btn danger" type="button" id="cancelBtn">この予約をキャンセルする</button>
@@ -402,8 +403,9 @@ function setRole(v){
   else{$('role').value='その他';$('roleOther').value=v;}
   $('roleOther').style.display=$('role').value==='その他'?'':'none';
 }
+var OPENED_AT=Date.now();
 function collect(){
-  return {type:isInd()?'individual':'team',team:$('team').value,name:$('name').value,role:roleValue(),email:$('email').value,email2:$('email2').value,tel:$('tel').value,
+  return {website:$('website').value,elapsed:Date.now()-OPENED_AT,type:isInd()?'individual':'team',team:$('team').value,name:$('name').value,role:roleValue(),email:$('email').value,email2:$('email2').value,tel:$('tel').value,
     total:toN($('total').value),pitch:$('pitch').value,note:$('note').value,consent:$('consentYes').checked,agree:$('agree').checked,alloc:alloc};
 }
 
