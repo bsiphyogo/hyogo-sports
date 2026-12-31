@@ -449,3 +449,34 @@ tr:last-child td{border-bottom:0}
   .stat b{font-size:38px}
 }
 .nowrap-parts span{display:inline-block}
+
+.mpoints{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.mpoints{grid-template-columns:1fr}}
+
+/* ---------- 検診の内容ページ ---------- */
+.kflow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+.kflow span{position:relative;background:var(--navy);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:7px 16px}
+.kflow span:not(:last-child):not(.alt)::after{content:"→";margin-left:10px;color:var(--orange)}
+.kflow .alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.ksteps{list-style:none;margin:0;padding:0;position:relative}
+.ksteps::before{content:"";position:absolute;left:31px;top:10px;bottom:40px;width:2px;background:linear-gradient(var(--sky-line),var(--sky-line)) ;}
+.kstep{display:grid;grid-template-columns:64px 1fr;gap:20px;margin-bottom:22px;position:relative}
+.kstep-no{display:flex;justify-content:center}
+.kstep-no span{width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid var(--orange);display:grid;place-items:center;font-family:var(--en);font-weight:700;font-size:24px;color:var(--navy);position:relative;z-index:1}
+.kstep-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow)}
+.kstep-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.kstep-head .icon{margin:0;flex-shrink:0}
+.kstep-en{font-family:var(--en);font-size:13px;letter-spacing:.18em;color:var(--blue);font-weight:600}
+.kstep-head h2{font-size:22px;font-weight:800}
+.kstep .who{margin-left:auto;background:var(--sky);color:var(--navy);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+.kstep:last-child .who{background:#fff4e5;color:#8a4c00}
+.kstep-card p{margin:0 0 6px;color:#3d5368}
+@media (max-width:600px){
+  .ksteps::before{left:21px}
+  .kstep{grid-template-columns:44px 1fr;gap:12px}
+  .kstep-no span{width:44px;height:44px;font-size:18px;border-width:2px}
+  .kstep-card{padding:20px 18px}
+  .kstep .who{margin-left:0}
+  .kstep-head h2{font-size:19px}
+}
+.kstep:nth-last-child(2) .who{background:#e9f7ef;color:#145c3b}
