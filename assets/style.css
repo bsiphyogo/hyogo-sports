@@ -498,3 +498,24 @@ tr:last-child td{border-bottom:0}
 .flow-tiles .fi-no{top:6px;left:6px;right:auto;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-size:11px;display:grid;place-items:center;z-index:1}
 .flow-tiles .icon{margin-left:6px;margin-top:6px}
 .flow-tiles b{word-break:keep-all;overflow-wrap:anywhere}
+
+/* ---------- お問い合わせフォーム ---------- */
+.cform{display:grid;gap:16px}
+.cf-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cf-row label{display:block;font-weight:700;color:var(--navy);font-size:14.5px;margin-bottom:6px}
+.cf-req,.cf-opt{font-size:11px;border-radius:4px;padding:1px 6px;margin-left:8px;font-weight:700}
+.cf-req{background:#fdecea;color:#c0392b}.cf-opt{background:#eef2f6;color:var(--muted)}
+.cform input[type=text],.cform input[type=email],.cform input[type=tel],.cform select,.cform textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #c9d5e0;border-radius:10px;background:#fff;color:var(--ink)}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:3px solid #ffd8a6;border-color:var(--orange)}
+.cform textarea{resize:vertical;min-height:140px}
+.cf-hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-agree{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.cf-agree input{width:20px;height:20px;margin-top:4px;flex-shrink:0}
+.cf-note{border-radius:10px;padding:12px 14px;font-size:14px;background:#fdecea;border:1px solid #f5c2bc;color:#8b1e12}
+.cf-note.ok{background:#e9f7ef;border-color:#bfe5cf;color:#145c3b}
+.cform .btn{justify-self:start}
+.cform .btn:disabled{opacity:.5;cursor:default}
+.cf-done{background:#e9f7ef;border:1px solid #bfe5cf;border-radius:12px;padding:20px 22px;color:#145c3b}
+.cf-done p{margin:6px 0 0}
+@media (max-width:700px){.cf-2{grid-template-columns:1fr}.cform .btn{justify-self:stretch}}
