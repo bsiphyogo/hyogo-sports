@@ -527,17 +527,16 @@ img.logo-mark{display:block;object-fit:contain;border-radius:22%}
 /* ---------- トップ：検診の様子の組み写真（2027-01-02） ---------- */
 .hero-collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#071a30}
 .hero-collage>div{background-position:center;background-size:cover;background-repeat:no-repeat}
-/* パソコン：左からマット・腕・脚・エコー */
-.hero-collage>div:nth-child(4){order:1}.hero-collage>div:nth-child(1){order:2}.hero-collage>div:nth-child(3){order:3}.hero-collage>div:nth-child(2){order:4}
-.hero-collage>div:nth-child(2){background-image:url(../hero-2-pc.jpg)!important;background-position:85% center}
-.hero-photos::before{background:linear-gradient(95deg,rgba(7,26,48,.95) 0%,rgba(7,26,48,.86) 34%,rgba(7,26,48,.45) 62%,rgba(7,26,48,.18) 100%)}
-.hero-photos::after{background:linear-gradient(to top,rgba(7,26,48,.7),transparent)}
+/* パソコン：左から脚・腕・マット・エコー */
+@media (min-width:601px){.hero-collage>div:nth-child(1){background-image:url(../hero-1-pc.jpg)!important}}
+.hero-collage>div:nth-child(3){order:1}.hero-collage>div:nth-child(1){order:2}.hero-collage>div:nth-child(4){order:3}.hero-collage>div:nth-child(2){order:4}
+.hero-photos::before{background:rgba(7,26,48,.72)}
+.hero-photos::after{display:none}
 @media (max-width:900px){
-  .hero-photos::before{background:linear-gradient(95deg,rgba(7,26,48,.92) 0%,rgba(7,26,48,.75) 55%,rgba(7,26,48,.45) 100%)}
+  .hero-photos::before{background:rgba(7,26,48,.78)}
 }
 @media (max-width:600px){
   .hero-collage{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-  .hero-collage>div{order:0!important}
-  .hero-collage>div:nth-child(2){background-image:url(../hero-2.jpg)!important;background-position:center}
-  .hero-photos::before{background:linear-gradient(180deg,rgba(7,26,48,.72) 0%,rgba(7,26,48,.82) 55%,rgba(7,26,48,.9) 100%)}
+  .hero-collage>div{order:0}
+  .hero-photos::before{background:rgba(7,26,48,.8)}
 }
